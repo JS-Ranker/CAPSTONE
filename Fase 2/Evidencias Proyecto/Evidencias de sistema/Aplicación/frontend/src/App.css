@@ -776,6 +776,8 @@ html, .tabla-contenedor { scrollbar-color: var(--borde-control) transparent; }
 .login__tarjeta h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
 .login__tarjeta .boton { width: 100%; }
 .marca--login { padding: 0; color: var(--texto); }
+.marca--login .marca__nombre { color: var(--texto); }
+.marca--login .marca__simbolo { color: var(--primario); border-color: var(--primario); }
 .marca--login .marca__organizacion { color: var(--texto-suave); }
 
 .cuenta {

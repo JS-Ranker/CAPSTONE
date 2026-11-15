@@ -207,7 +207,7 @@ function Aplicacion({ usuario, puede }) {
         <main className="contenido">
           {!puede('operar') && (
             <p className="aviso aviso--revisando solo-lectura" role="note">
-              Su rol ({usuario.rol}) es de consulta: puede ver la información, pero las acciones que modifican datos serán rechazadas.
+              Con el rol {usuario.rol} puede ver la información, pero las acciones que modifican datos serán rechazadas.
             </p>
           )}
           {/* key: cada pantalla (o cambio de filtro en la dirección) parte de cero: filtros, página, diálogos */}

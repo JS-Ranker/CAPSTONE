@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { descargarAvisosClientes, descargarRespuestaTgr, parametrosDeReporte } from '../api'
 import { formatearFecha, formatearMonto, formatearNumero } from '../formato'
+import { useSesion } from '../sesion'
 import { usePeticion } from '../usePeticion'
 import { NombreArchivo } from './NombreArchivo'
 import { Spinner } from './Spinner'
@@ -30,6 +31,7 @@ function fechaDeSello(texto) {
 
 // El informe que llegó último, con su sello y las descargas que le corresponden. Las descargas existen solo si ya se cruzó.
 function UltimoInforme({ informe }) {
+  const { puede } = useSesion()
   const [estado, setEstado] = useState({ tipo: '', mensaje: '', ocupado: false })
   if (!informe) {
     return (
@@ -73,7 +75,7 @@ function UltimoInforme({ informe }) {
         {informe.estado_archivo}
         <span className="etiqueta__fecha">· {fechaDeSello(informe.fecha_recepcion)}</span>
       </span>
-      {cruzado && (
+      {cruzado && puede('descargar') && (
         <div className="acciones">
           <button type="button" className="boton boton--primario" aria-disabled={estado.ocupado || undefined}
             onClick={() => descargar(descargarRespuestaTgr, 'Informe a la TGR descargado.')}>
@@ -248,6 +250,7 @@ const NIVEL_ALERTA = { alto: 'error', medio: 'advertencia' }
 
 // Lo que hoy necesita atención (CU06 paso 4): cada alerta lleva a la pantalla donde se resuelve.
 function Alertas({ alertas }) {
+  const { puede } = useSesion()
   if (alertas.length === 0) return null
   return (
     <section className="tarjeta alertas" aria-labelledby="titulo-alertas">
@@ -257,7 +260,7 @@ function Alertas({ alertas }) {
           <li key={a.tipo}>
             <span className={`etiqueta etiqueta--${NIVEL_ALERTA[a.nivel] ?? 'info'}`}>{a.nivel === 'alto' ? 'Urgente' : 'Pendiente'}</span>
             <span>{a.mensaje}</span>
-            <a href={a.enlace}>Ir a resolverlo</a>
+            {puede('leer') && <a href={a.enlace}>Ir a resolverlo</a>}
           </li>
         ))}
       </ul>

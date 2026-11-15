@@ -228,7 +228,9 @@ export function PantallaIA({ informe }) {
           etiqueta="Páginas de alertas"
         />
       </section>
+      {/* key: cada revisión parte de cero (sin la observación ni el «Guardando…» de la anterior) */}
       <DialogoRevision
+        key={`${revision.insight?.id_insight ?? 'cerrado'}-${revision.accion}`}
         insight={revision.insight}
         accion={revision.accion}
         onCerrar={() => setRevision({ insight: null, accion: null })}
