@@ -5,7 +5,7 @@ import { formatearFecha, formatearNumero, formatearPorcentaje } from '../formato
 import { usePeticion } from '../usePeticion'
 import { EstadoRevision } from './EstadoRevision'
 import { Historial } from './HistorialRevision'
-import { Icono } from './Icono'
+import { BotonDocumento, ImagenProtegida } from './BotonDocumento'
 import { Spinner } from './Spinner'
 
 const montoDe = (texto) => {
@@ -24,15 +24,13 @@ function Original({ id, datos }) {
   return (
     <div className="grupo">
       <div className="documento">
-        <a className="boton" href={url} target="_blank" rel="noopener noreferrer">
-          <Icono nombre="archivo" tamano={18} /> Ver documento
-        </a>
+        <BotonDocumento url={url}>Ver documento</BotonDocumento>
         <span className="nota">{datos.nombre_archivo} · se abre en otra pestaña</span>
       </div>
       {esImagen && (
         <details className="vista-previa">
           <summary>Ver la foto aquí mismo</summary>
-          <img src={url} alt={`Informe ${datos.nombre_archivo}`} />
+          <ImagenProtegida url={url} alt={`Informe ${datos.nombre_archivo}`} />
         </details>
       )}
     </div>

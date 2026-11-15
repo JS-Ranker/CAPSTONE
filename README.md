@@ -79,8 +79,10 @@ flowchart LR
 | Bandeja de Excepciones para la revisión manual (RF05, CU05) | ✅ Implementada |
 | IA analítica: anomalías por deudor, tendencias de rechazo, resumen del día y validaciones sugeridas (RF08, CU08) | ✅ Implementada (falta la consulta en lenguaje natural) |
 | Cruce con clientes de Banco Genérico y regla de 0,5 UTM (RF04), con core bancario simulado | ✅ Implementado |
-| Informe de respuesta a la TGR, avisos a clientes y exportación (RF07, RF11) | ⬜ Pendiente |
-| Dashboard (RF06), usuarios y roles (RF09) | ⬜ Pendiente |
+| Informe de respuesta a la TGR (Excel) y avisos a clientes (RF07, RF11) | ✅ Implementado (falta exportar a PDF/CSV) |
+| Dashboard de monitoreo (RF06) | ✅ Implementado |
+| Inicio de sesión, usuarios y roles (RF09) y consulta de la bitácora (Auditoría) | ✅ Implementado |
+| Comparación histórica entre informes (RF10): nuevas, que ya no vienen y cambios de resultado o monto | ✅ Implementada (pantalla Cruce Banco) |
 
 ### Módulo de IA analítica (RF08)
 

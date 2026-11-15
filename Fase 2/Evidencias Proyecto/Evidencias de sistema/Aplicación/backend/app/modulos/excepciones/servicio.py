@@ -243,7 +243,7 @@ def _json(valor):
 
 def _registrar(conexion: Connection, tipo: str, id_excepcion: int, estado: str, observacion: str,
                cambios: dict | None, id_caso_nuevo: int | None = None) -> int:
-    id_usuario = bitacora.id_usuario_sistema(conexion)  # sin inicio de sesión todavía (RF09)
+    id_usuario = bitacora.id_usuario_responsable(conexion)
     id_revision = conexion.execute(text(
         "INSERT INTO etl.revisiones "
         "(id_caso, id_resultado, estado, observacion, cambios, id_caso_nuevo, id_usuario) OUTPUT INSERTED.id_revision "

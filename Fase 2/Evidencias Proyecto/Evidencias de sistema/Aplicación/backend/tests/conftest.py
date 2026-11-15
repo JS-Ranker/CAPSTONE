@@ -30,6 +30,22 @@ def sin_red_para_la_utm(monkeypatch):
     monkeypatch.setattr(utm_oficial, "consultar", sin_fuente)
 
 
+@pytest.fixture(autouse=True)
+def sesion_de_administrador(request):
+    """Las pruebas de los módulos corren con una sesión de administrador, salvo `test_seguridad.py`, que prueba
+    justamente el inicio de sesión y los permisos. La acción queda a nombre del usuario técnico (id nulo)."""
+    from app.main import app
+    from app.modulos.seguridad.permisos import usuario_actual
+    from app.modulos.seguridad.roles import ADMINISTRADOR, Usuario
+
+    if request.module.__name__.endswith("test_seguridad"):
+        yield
+        return
+    app.dependency_overrides[usuario_actual] = lambda: Usuario(None, "pruebas", "Pruebas automáticas", ADMINISTRADOR)
+    yield
+    app.dependency_overrides.pop(usuario_actual, None)
+
+
 @pytest.fixture
 def conexion():
     """Conexión a SQL Server en una transacción que se revierte. Se omite la prueba si no hay base de datos."""

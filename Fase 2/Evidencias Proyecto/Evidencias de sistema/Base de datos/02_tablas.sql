@@ -9,6 +9,7 @@ USE TTDH_Automation;
 GO
 
 -- Se eliminan en orden inverso a las dependencias.
+DROP TABLE IF EXISTS dbo.Sesiones;                -- se crea en 12_seguridad.sql; apunta a Usuarios
 DROP TABLE IF EXISTS dbo.Bitacora_Trazabilidad;
 DROP TABLE IF EXISTS dbo.Analisis_IA_Anomalias;
 DROP TABLE IF EXISTS dbo.Conciliacion_Banco;

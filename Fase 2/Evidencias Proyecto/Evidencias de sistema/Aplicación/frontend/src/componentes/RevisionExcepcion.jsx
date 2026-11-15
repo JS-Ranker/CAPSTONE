@@ -5,7 +5,7 @@ import { formatearDia, formatearRut } from '../formato'
 import { usePeticion } from '../usePeticion'
 import { EstadoRevision } from './EstadoRevision'
 import { Historial } from './HistorialRevision'
-import { Icono } from './Icono'
+import { BotonDocumento } from './BotonDocumento'
 import { ContenidoDocumento } from './RevisionDocumento'
 import { Spinner } from './Spinner'
 
@@ -179,9 +179,7 @@ function Documento({ tipo, id, documento }) {
   if (documento.id_archivo) {
     return (
       <div className="documento">
-        <a className="boton" href={`/api/excepciones/${tipo}/${id}/documento`} target="_blank" rel="noopener noreferrer">
-          <Icono nombre="archivo" tamano={18} /> Ver documento
-        </a>
+        <BotonDocumento url={`/api/excepciones/${tipo}/${id}/documento`}>Ver documento</BotonDocumento>
         <span className="nota">{documento.nombre_buscado} · se abre en otra pestaña</span>
       </div>
     )

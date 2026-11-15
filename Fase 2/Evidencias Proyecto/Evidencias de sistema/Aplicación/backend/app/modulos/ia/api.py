@@ -1,7 +1,6 @@
 """Endpoints del módulo de IA analítica (RF08, CU08): insights por informe, revisión y resumen del día.
 
-Pendiente: la plataforma aún no tiene inicio de sesión (CU01, RF09). Cuando exista, revisar un insight debe exigir
-el rol Analista o Administrador.
+Permisos (RF09): consultar exige "leer"; revisar o volver a analizar exige "operar".
 """
 from datetime import date
 from typing import Literal
@@ -12,9 +11,11 @@ from sqlalchemy import Connection, text
 
 from ...db import transaccion
 from ..recepcion.api import obtener_conexion
+from ..seguridad.permisos import exigir
 from . import servicio
 
-router = APIRouter(prefix="/api/ia", tags=["IA analítica"])
+OPERAR = Depends(exigir("operar"))
+router = APIRouter(prefix="/api/ia", tags=["IA analítica"], dependencies=[Depends(exigir("leer"))])
 
 
 class Revision(BaseModel):
@@ -36,7 +37,7 @@ def listar_insights(
                            desplazamiento=desplazamiento)
 
 
-@router.post("/insights/{id_insight}/revision")
+@router.post("/insights/{id_insight}/revision", dependencies=[OPERAR])
 def revisar(id_insight: int, revision: Revision, conexion: Connection = Depends(obtener_conexion)):
     """Aplicar la validación sugerida (el ETL la usa desde el siguiente informe) o marcar el insight como revisado."""
     try:
@@ -56,7 +57,7 @@ def analisis_del_informe(id_archivo: int, conexion: Connection = Depends(obtener
     return analisis
 
 
-@router.post("/informes/{id_archivo}/analizar", status_code=status.HTTP_201_CREATED)
+@router.post("/informes/{id_archivo}/analizar", status_code=status.HTTP_201_CREATED, dependencies=[OPERAR])
 def analizar(id_archivo: int, conexion: Connection = Depends(obtener_conexion)):
     """Vuelve a analizar un informe procesado (por ejemplo, con más historial).
 

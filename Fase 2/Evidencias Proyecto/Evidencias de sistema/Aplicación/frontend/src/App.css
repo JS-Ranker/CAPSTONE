@@ -755,3 +755,90 @@ html, .tabla-contenedor { scrollbar-color: var(--borde-control) transparent; }
     linear-gradient(90deg, rgb(22 35 63 / 0.16), rgb(22 35 63 / 0)) left center / 14px 100% no-repeat scroll,
     linear-gradient(270deg, rgb(22 35 63 / 0.16), rgb(22 35 63 / 0)) right center / 14px 100% no-repeat scroll;
 }
+
+/* --- Sesión y usuarios (RF09) --- */
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: var(--lateral);
+}
+.login__tarjeta {
+  display: grid;
+  gap: 14px;
+  width: min(380px, 100%);
+  padding: 28px 28px 24px;
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.25);
+}
+.login__tarjeta h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.login__tarjeta .boton { width: 100%; }
+.marca--login { padding: 0; color: var(--texto); }
+.marca--login .marca__organizacion { color: var(--texto-suave); }
+
+.cuenta {
+  display: grid;
+  gap: 2px;
+  padding: 12px 22px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  font-size: 0.8rem;
+}
+.cuenta__nombre { margin: 0; color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+.cuenta__rol { margin: 0; color: var(--lateral-tenue); }
+.cuenta__acciones { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
+.cuenta__boton {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--lateral-texto);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cuenta__boton:hover { color: #fff; }
+.cuenta__boton:focus-visible { outline: 2px solid #c9c8f7; outline-offset: 2px; }
+
+.solo-lectura { padding: 10px 14px; border-left: 3px solid var(--sello); background: var(--info-fondo); color: var(--texto); }
+
+.formulario--usuario { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+.formulario--usuario > .boton { margin-top: 25px; }
+.dialogo__formulario { display: grid; gap: 12px; }
+.acciones-fila { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.tabla select {
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid var(--borde-campo);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.fila--inactiva td { color: var(--texto-suave); }
+.fila--detalle td { background: var(--superficie-sutil); }
+.detalle-bitacora { max-width: 480px; font-size: 0.8rem; color: var(--texto-suave); overflow-wrap: anywhere; }
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tabla .etiqueta + .etiqueta { margin-left: 6px; }
+
+@media (max-width: 1100px) {
+  .formulario--usuario { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formulario--usuario > .boton { margin-top: 0; justify-self: start; }
+}
+@media (max-width: 760px) {
+  .formulario--usuario { grid-template-columns: minmax(0, 1fr); }
+  .cuenta { padding: 10px 16px 0; }
+}
+
+/* --- Comparación histórica (RF10) --- */
+.cambio { display: block; white-space: nowrap; }
+.cambio + .cambio { margin-top: 2px; }

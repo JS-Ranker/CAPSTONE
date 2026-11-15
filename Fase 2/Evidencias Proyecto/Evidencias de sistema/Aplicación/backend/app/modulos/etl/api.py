@@ -1,7 +1,6 @@
 """Endpoints del ETL de casos TGR (RF02, RF05): procesar un CSV recibido y consultar casos y rechazos.
 
-Pendiente: la plataforma aún no tiene inicio de sesión (CU01, RF09). Cuando exista, procesar un archivo
-debe exigir el rol Analista o Administrador.
+Permisos (RF09): consultar exige "leer"; procesar un archivo exige "operar".
 """
 from pathlib import Path
 
@@ -10,9 +9,11 @@ from sqlalchemy import Connection, text
 
 from ...db import transaccion
 from ..recepcion.api import obtener_almacen, obtener_conexion
+from ..seguridad.permisos import exigir
 from .carga import RECHAZADO, ArchivoNoProcesable, ErrorFormatoCsv, procesar_archivo
 
-router = APIRouter(prefix="/api", tags=["ETL y casos TGR"])
+OPERAR = Depends(exigir("operar"))
+router = APIRouter(prefix="/api", tags=["ETL y casos TGR"], dependencies=[Depends(exigir("leer"))])
 
 # Casos que salieron de un informe: los que cargó el ETL y los que se crearon al corregir una fila rechazada.
 _CASOS_DEL_INFORME = (
@@ -42,7 +43,7 @@ def _resumen(conexion: Connection, id_ejecucion: int) -> dict:
     ).mappings().one())
 
 
-@router.post("/etl/archivos/{id_archivo}", status_code=status.HTTP_201_CREATED)
+@router.post("/etl/archivos/{id_archivo}", status_code=status.HTTP_201_CREATED, dependencies=[OPERAR])
 def procesar(
     id_archivo: int,
     conexion: Connection = Depends(obtener_conexion),

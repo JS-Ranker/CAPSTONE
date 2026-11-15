@@ -3,7 +3,7 @@ import { procesarArchivo } from '../api'
 import { formatearFecha, formatearMonto, formatearNumero, formatearPorcentaje } from '../formato'
 import { usePeticion } from '../usePeticion'
 import { EstadoArchivo } from './EstadoArchivo'
-import { Icono } from './Icono'
+import { BotonDocumento } from './BotonDocumento'
 import { Spinner } from './Spinner'
 
 // Resultado del ETL de un CSV. Los que llegan por correo o SFTP se procesan desde aquí con "Procesar".
@@ -182,14 +182,9 @@ function ContenidoLote({ archivo, onProcesado, onCerrar }) {
         )}
       </dl>
       <div className="documento">
-        <a
-          className="boton"
-          href={`/api/recepcion/archivos/${archivo.id_archivo}/documento`}
-          target={visible ? '_blank' : undefined}
-          rel={visible ? 'noopener noreferrer' : undefined}
-        >
-          <Icono nombre="archivo" tamano={18} /> {visible ? 'Ver documento' : 'Descargar archivo'}
-        </a>
+        <BotonDocumento url={`/api/recepcion/archivos/${archivo.id_archivo}/documento`}>
+          {visible ? 'Ver documento' : 'Descargar archivo'}
+        </BotonDocumento>
         <span className="nota">{visible ? 'Se abre en otra pestaña, para compararlo con lo extraído.' : 'Tal como llegó.'}</span>
       </div>
       {(archivo.tipo_documento === 'CSV' || archivo.estado_archivo === 'Procesado') && (

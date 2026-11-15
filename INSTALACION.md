@@ -107,9 +107,12 @@ sqlcmd -S $SERVIDOR -E -C -f 65001 -i 10_cruce.sql
 
 # Revisión de informes con error de extracción (lo leído se corrige en la Bandeja de Excepciones)
 sqlcmd -S $SERVIDOR -E -C -f 65001 -i 11_extraccion_revision.sql
+
+# Inicio de sesión: clave de los usuarios y tabla de sesiones
+sqlcmd -S $SERVIDOR -E -C -f 65001 -i 12_seguridad.sql
 ```
 
-Comprobar que quedó bien. La primera consulta debe mostrar **4** (los roles iniciales) y la segunda, estas **16** tablas: `banco.cuentas`, `core.casos_tgr`, `cruce.descuentos`, `cruce.ejecuciones`, `cruce.resultados`, `cruce.utm`, `etl.ejecuciones`, `etl.extraccion_filas`, `etl.extracciones`, `etl.resultados`, `etl.revisiones`, `etl.revisiones_documento`, `ia.analisis`, `ia.insights`, `ia.reglas` y `stg.casos_tgr`.
+Comprobar que quedó bien. La primera consulta debe mostrar **4** (los roles iniciales) y la segunda, estas **16** tablas de esquemas (más `dbo.Sesiones`): `banco.cuentas`, `core.casos_tgr`, `cruce.descuentos`, `cruce.ejecuciones`, `cruce.resultados`, `cruce.utm`, `etl.ejecuciones`, `etl.extraccion_filas`, `etl.extracciones`, `etl.resultados`, `etl.revisiones`, `etl.revisiones_documento`, `ia.analisis`, `ia.insights`, `ia.reglas` y `stg.casos_tgr`.
 
 ```powershell
 sqlcmd -S $SERVIDOR -E -C -Q "SELECT COUNT(*) FROM TTDH_Automation.dbo.Roles"
@@ -180,6 +183,14 @@ Carga las cuentas simuladas de Banco Genérico (el core bancario contra el que s
 ```powershell
 python scripts/cargar_core_bancario.py
 ```
+
+Crea los usuarios iniciales (requiere el script `12_seguridad.sql`). Se puede repetir: no pisa los que ya existen.
+
+```powershell
+python scripts/crear_usuarios.py
+```
+
+Crea `admin` (Administrador), `analista`, `auditor` y `consulta`, los cuatro con la clave de demostración `Ttdh2026!`. **Es solo para ensayos:** para un uso real, cámbiala desde la pantalla *Usuarios y roles* (o con `python scripts/crear_usuarios.py --restablecer admin`), o crea solo al administrador con tu propia clave: `python scripts/crear_usuarios.py --solo-admin --pedir-clave`.
 
 ```powershell
 uvicorn app.main:app --reload

@@ -128,7 +128,7 @@ def _estado_actual(conexion: Connection, id_archivo: int) -> str:
 
 def _registrar(conexion: Connection, id_archivo: int, estado: str, observacion: str,
                cambios: dict | None = None) -> int:
-    id_usuario = bitacora.id_usuario_sistema(conexion)  # sin inicio de sesión todavía (RF09)
+    id_usuario = bitacora.id_usuario_responsable(conexion)
     id_revision = conexion.execute(text(
         "INSERT INTO etl.revisiones_documento (id_archivo, estado, observacion, cambios, id_usuario) "
         "OUTPUT INSERTED.id_revision VALUES (:id, :estado, :observacion, :cambios, :usuario)"

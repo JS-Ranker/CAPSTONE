@@ -244,6 +244,137 @@ function CruceInforme({ informe, version, onCruzado }) {
   )
 }
 
+const METRICAS = {
+  casos: 'Casos', clientes: 'Clientes', descontados: 'Descontados', parciales: 'Parciales',
+  no_descontados: 'No descontados', en_revision: 'En revisión', monto_solicitado: 'Monto solicitado',
+  monto_descontado: 'Monto descontado',
+}
+const TONO_CAMBIO = { 'Nuevo': 'info', 'Ya no viene': 'advertencia', 'Cambió': 'exito' }
+const esMonto = (metrica) => metrica.startsWith('monto')
+const signo = (n) => (n > 0 ? '+' : n < 0 ? '−' : '')
+
+function Valor({ metrica, valor }) {
+  return esMonto(metrica) ? formatearMonto(valor) : formatearNumero(valor)
+}
+
+function Diferencia({ metrica, valor }) {
+  if (!valor) return <span className="nota">sin cambio</span>
+  const absoluto = Math.abs(Number(valor))
+  return <strong>{signo(valor)}{esMonto(metrica) ? formatearMonto(absoluto) : formatearNumero(absoluto)}</strong>
+}
+
+// Texto de un cambio de una deuda: «Resultado: No descontado → Descontado».
+function Cambios({ fila }) {
+  if (fila.tipo === 'Nuevo') return <>{fila.despues.resultado} · {formatearMonto(fila.despues.monto_solicitado)}</>
+  if (fila.tipo === 'Ya no viene') return <>Antes: {fila.antes.resultado} · {formatearMonto(fila.antes.monto_solicitado)}</>
+  return fila.cambios.map((c) => {
+    const mostrar = (v) => (c.campo === 'resultado' ? v : formatearMonto(v))
+    return <span key={c.campo} className="cambio">{c.nombre}: {mostrar(c.antes)} → {mostrar(c.despues)}</span>
+  })
+}
+
+// Comparación histórica (RF10): qué cambió respecto de otro informe. Por defecto, el cruzado justo antes.
+function ComparacionCruce({ informe, version }) {
+  const [base, setBase] = useState('')
+  const { datos: cruces } = usePeticion('/api/cruce/informes', version)
+  const { datos, error } = usePeticion(`/api/cruce/comparacion?actual=${informe}${base ? `&base=${base}` : ''}`, version)
+  const [filtro, setFiltro] = useState('')
+  const otros = (cruces ?? []).filter((c) => c.id_archivo !== informe)
+  const filas = (datos?.filas ?? []).filter((f) => !filtro || f.tipo === filtro)
+
+  return (
+    <section className="tarjeta tarjeta--tabla" aria-labelledby="titulo-comparacion">
+      <div className="tarjeta__cabecera">
+        <div>
+          <h2 id="titulo-comparacion">Comparación con otro informe</h2>
+          <p className="nota">La TGR reenvía el informe cada mes: aquí se ve qué deudas son nuevas, cuáles ya no vienen y a cuáles les cambió el resultado o el monto.</p>
+        </div>
+        <div className="campo">
+          <label htmlFor="comparar-con">Comparar con</label>
+          <select id="comparar-con" value={base} onChange={(e) => { setBase(e.target.value); setFiltro('') }}>
+            <option value="">El informe cruzado justo antes</option>
+            {otros.map((c) => <option key={c.id_archivo} value={c.id_archivo}>#{c.id_archivo} · {c.nombre_archivo} ({c.periodo})</option>)}
+          </select>
+        </div>
+      </div>
+      {error && <p className={error.estado === 409 || error.estado === 404 ? 'vacio' : 'aviso aviso--error'}>{error.message}</p>}
+      {datos && (
+        <>
+          <p className="nota">
+            Informe #{datos.base.id_archivo} ({datos.base.periodo}, UTM {formatearMonto(datos.base.valor_utm)}) → informe #{datos.actual.id_archivo} ({datos.actual.periodo}, UTM {formatearMonto(datos.actual.valor_utm)})
+          </p>
+          <dl className="indicadores">
+            <div><dt>Nuevas</dt><dd>{formatearNumero(datos.resumen.nuevos)}</dd></div>
+            <div><dt>Ya no vienen</dt><dd>{formatearNumero(datos.resumen.salieron)}</dd></div>
+            <div><dt>Cambiaron</dt><dd>{formatearNumero(datos.resumen.cambiaron)}</dd></div>
+            <div><dt>Cambió el resultado</dt><dd>{formatearNumero(datos.resumen.cambiaron_resultado)}</dd></div>
+            <div><dt>Sin cambios</dt><dd>{formatearNumero(datos.resumen.sin_cambios)}</dd></div>
+          </dl>
+          <div className="tabla-contenedor">
+            <table className="tabla" aria-label="Indicadores de los dos informes">
+              <thead>
+                <tr>
+                  <th scope="col">Indicador</th>
+                  <th scope="col" className="numero">Informe #{datos.base.id_archivo}</th>
+                  <th scope="col" className="numero">Informe #{datos.actual.id_archivo}</th>
+                  <th scope="col" className="numero">Diferencia</th>
+                </tr>
+              </thead>
+              <tbody>
+                {datos.indicadores.map((i) => (
+                  <tr key={i.metrica}>
+                    <th scope="row">{METRICAS[i.metrica]}</th>
+                    <td className="numero"><Valor metrica={i.metrica} valor={i.base} /></td>
+                    <td className="numero"><Valor metrica={i.metrica} valor={i.actual} /></td>
+                    <td className="numero"><Diferencia metrica={i.metrica} valor={i.diferencia} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {datos.filas.length === 0 ? <p className="vacio">Los dos informes traen las mismas deudas con los mismos resultados.</p> : (
+            <>
+              <div className="filtros">
+                <div className="campo">
+                  <label htmlFor="filtro-cambio">Mostrar</label>
+                  <select id="filtro-cambio" value={filtro} onChange={(e) => setFiltro(e.target.value)}>
+                    <option value="">Todas las diferencias</option>
+                    {Object.keys(TONO_CAMBIO).map((t) => <option key={t} value={t}>{t}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div className="tabla-contenedor">
+                <table className="tabla" aria-label="Deudas con diferencias">
+                  <thead>
+                    <tr>
+                      <th scope="col">RUT</th>
+                      <th scope="col">Cliente</th>
+                      <th scope="col">Demanda / rol</th>
+                      <th scope="col">Diferencia</th>
+                      <th scope="col">Detalle</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filas.map((f, i) => (
+                      <tr key={`${f.rut}-${f.id_demanda ?? f.rol}-${i}`}>
+                        <td className="sin-salto">{formatearRut(f.rut, f.dv)}</td>
+                        <td className="nombre">{f.nombre ?? '—'}</td>
+                        <td className="sin-salto">{f.id_demanda ?? f.rol ?? '—'}</td>
+                        <td><span className={`etiqueta etiqueta--${TONO_CAMBIO[f.tipo]}`}>{f.tipo}</span></td>
+                        <td className="motivo"><Cambios fila={f} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </section>
+  )
+}
+
 // Sin informe elegido: los últimos informes cruzados.
 function UltimosCruces({ version }) {
   const { datos, error } = usePeticion('/api/cruce/informes', version)
@@ -295,7 +426,12 @@ export function PantallaCruce({ informe }) {
       <PanelUtm onCambio={actualizar} />
       <FiltroInforme modulo="cruce" informe={informe} otro={{ modulo: 'casos', texto: 'Ver los casos' }} />
       {informe
-        ? <CruceInforme informe={informe} version={version} onCruzado={actualizar} />
+        ? (
+          <>
+            <CruceInforme informe={informe} version={version} onCruzado={actualizar} />
+            <ComparacionCruce informe={informe} version={version} />
+          </>
+        )
         : <UltimosCruces version={version} />}
     </>
   )

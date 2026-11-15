@@ -212,7 +212,7 @@ def revisar_insight(conexion: Connection, id_insight: int, accion: str, observac
             raise InsightNoEncontrado(f"No existe el insight #{id_insight}.")
         if insight["estado"] != PENDIENTE:
             raise AccionNoPermitida(f"El insight ya está {insight['estado'].lower()}.")
-        id_usuario = bitacora.id_usuario_sistema(conexion)  # sin inicio de sesión todavía (RF09)
+        id_usuario = bitacora.id_usuario_responsable(conexion)
         if accion == APLICAR:
             if not insight["regla_sugerida"]:
                 raise AccionNoPermitida("Este insight no trae una validación para aplicar.")

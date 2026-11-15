@@ -1,7 +1,6 @@
 """Endpoints de la Bandeja de Excepciones (CU05, RF05).
 
-Pendiente: la plataforma aún no tiene inicio de sesión (CU01, RF09). Cuando exista, revisar debe exigir el
-rol Analista o Administrador, y la revisión debe quedar a nombre del usuario (hoy, el usuario técnico).
+Permisos (RF09): consultar exige "leer"; revisar exige "operar" y queda a nombre del usuario.
 """
 from collections.abc import Callable
 from pathlib import Path
@@ -14,10 +13,12 @@ from sqlalchemy import Connection
 
 from ..recepcion.api import obtener_almacen, obtener_conexion, obtener_extractor
 from ..recepcion.documentos import TIPOS_MIME, VISIBLES_EN_NAVEGADOR, ruta_segura
+from ..seguridad.permisos import exigir
 from . import documentos, servicio
 from .servicio import CASO, DOCUMENTO
 
-router = APIRouter(prefix="/api/excepciones", tags=["Bandeja de Excepciones"])
+OPERAR = Depends(exigir("operar"))
+router = APIRouter(prefix="/api/excepciones", tags=["Bandeja de Excepciones"], dependencies=[Depends(exigir("leer"))])
 
 Tipo = Literal["caso", "rechazo", "documento"]
 
@@ -101,7 +102,7 @@ def ver_documento(
                         content_disposition_type="inline" if extension in VISIBLES_EN_NAVEGADOR else "attachment")
 
 
-@router.post("/documento/{id_archivo}/procesar", status_code=status.HTTP_201_CREATED)
+@router.post("/documento/{id_archivo}/procesar", status_code=status.HTTP_201_CREATED, dependencies=[OPERAR])
 def procesar_documento(
     id_archivo: int,
     correccion: Correccion,
@@ -119,7 +120,7 @@ def procesar_documento(
     return {"estado": servicio.RESUELTO, "filas_enviadas": casos}
 
 
-@router.post("/documento/{id_archivo}/reextraer", status_code=status.HTTP_202_ACCEPTED)
+@router.post("/documento/{id_archivo}/reextraer", status_code=status.HTTP_202_ACCEPTED, dependencies=[OPERAR])
 def reextraer_documento(
     id_archivo: int,
     revision: Revision,
@@ -136,7 +137,7 @@ def reextraer_documento(
     return {"estado": servicio.PENDIENTE}
 
 
-@router.post("/documento/{id_archivo}/revisiones", status_code=status.HTTP_201_CREATED)
+@router.post("/documento/{id_archivo}/revisiones", status_code=status.HTTP_201_CREATED, dependencies=[OPERAR])
 def revisar_documento(id_archivo: int, revision: Revision, conexion: Connection = Depends(obtener_conexion)):
     """Descarta un informe con error de extracción o lo deja pendiente (también para reabrirlo)."""
     try:
@@ -146,7 +147,7 @@ def revisar_documento(id_archivo: int, revision: Revision, conexion: Connection 
     return {"estado": estado}
 
 
-@router.post("/{tipo}/{id_excepcion}/revisiones", status_code=status.HTTP_201_CREATED)
+@router.post("/{tipo}/{id_excepcion}/revisiones", status_code=status.HTTP_201_CREATED, dependencies=[OPERAR])
 def revisar(tipo: Literal["caso", "rechazo"], id_excepcion: int, revision: Revision,
             conexion: Connection = Depends(obtener_conexion)):
     """Registra una revisión: regularizar o dejar pendiente un caso; cargar, descartar o dejar pendiente un rechazo."""

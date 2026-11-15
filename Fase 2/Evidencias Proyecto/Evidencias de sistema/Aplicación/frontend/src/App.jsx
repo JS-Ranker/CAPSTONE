@@ -1,34 +1,42 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import './App.css'
+import { cerrarSesion, miPerfil } from './api'
+import { actualizarUsuario, cerrarSesionLocal, useSesion } from './sesion'
 import { CasosTgr } from './componentes/CasosTgr'
+import { DialogoClave } from './componentes/DialogoClave'
 import { Icono } from './componentes/Icono'
 import { PantallaCruce } from './componentes/PantallaCruce'
+import { PantallaAuditoria } from './componentes/PantallaAuditoria'
 import { PantallaExcepciones } from './componentes/PantallaExcepciones'
 import { PantallaIA } from './componentes/PantallaIA'
 import { PantallaIngesta } from './componentes/PantallaIngesta'
+import { PantallaLogin } from './componentes/PantallaLogin'
 import { PantallaPanel } from './componentes/PantallaPanel'
+import { PantallaUsuarios } from './componentes/PantallaUsuarios'
 
 const CHEQUEOS = [
   { id: 'api', nombre: 'API', url: '/api/health' },
   { id: 'db', nombre: 'Base de datos', url: '/api/health/db' },
 ]
 
-// Pantallas construidas, con su dirección (#/ingesta, #/casos). El resto va agrupado bajo "Próximamente".
+// Pantallas construidas, con su dirección (#/ingesta, #/casos) y el permiso que exigen (RF09): cada rol ve solo
+// las suyas. El servidor vuelve a exigir el permiso en cada llamada; esto solo evita mostrar lo que daría error.
+// El resto va agrupado bajo "Próximamente".
 const MODULOS = [
-  { id: 'ingesta', nombre: 'Ingesta', icono: 'ingesta', titulo: 'Ingesta de documentos TGR', Pantalla: PantallaIngesta },
-  { id: 'panel', nombre: 'Dashboard', icono: 'dashboard', titulo: 'Panel de monitoreo', Pantalla: PantallaPanel },
-  { id: 'casos', nombre: 'Casos TGR', icono: 'casos', titulo: 'Casos TGR', Pantalla: CasosTgr },
+  { id: 'ingesta', nombre: 'Ingesta', icono: 'ingesta', titulo: 'Ingesta de documentos TGR', permiso: 'leer', Pantalla: PantallaIngesta },
+  { id: 'panel', nombre: 'Dashboard', icono: 'dashboard', titulo: 'Panel de monitoreo', permiso: 'panel', Pantalla: PantallaPanel },
+  { id: 'casos', nombre: 'Casos TGR', icono: 'casos', titulo: 'Casos TGR', permiso: 'leer', Pantalla: CasosTgr },
   {
-    id: 'excepciones', nombre: 'Excepciones', icono: 'excepciones', titulo: 'Bandeja de Excepciones',
+    id: 'excepciones', nombre: 'Excepciones', icono: 'excepciones', titulo: 'Bandeja de Excepciones', permiso: 'leer',
     Pantalla: PantallaExcepciones,
   },
-  { id: 'ia', nombre: 'Análisis IA', icono: 'reportes', titulo: 'Análisis con IA', Pantalla: PantallaIA },
-  { id: 'cruce', nombre: 'Cruce Banco', icono: 'servidor', titulo: 'Cruce con Banco Genérico', Pantalla: PantallaCruce },
+  { id: 'ia', nombre: 'Análisis IA', icono: 'reportes', titulo: 'Análisis con IA', permiso: 'leer', Pantalla: PantallaIA },
+  { id: 'cruce', nombre: 'Cruce Banco', icono: 'servidor', titulo: 'Cruce con Banco Genérico', permiso: 'leer', Pantalla: PantallaCruce },
+  { id: 'auditoria', nombre: 'Auditoría', icono: 'bitacora', titulo: 'Auditoría', permiso: 'auditar', Pantalla: PantallaAuditoria },
+  { id: 'usuarios', nombre: 'Usuarios y roles', icono: 'usuarios', titulo: 'Usuarios y roles', permiso: 'administrar', Pantalla: PantallaUsuarios },
 ]
 const PROXIMOS = [
   { nombre: 'Reportes', icono: 'bitacora' },
-  { nombre: 'Auditoría', icono: 'bitacora' },
-  { nombre: 'Usuarios y roles', icono: 'usuarios' },
 ]
 
 async function consultar(url) {
@@ -75,9 +83,9 @@ function rutaActual() {
   return window.location.hash
 }
 
-function leerRuta(hash) {
+function leerRuta(hash, modulos) {
   const [id, consulta = ''] = hash.replace(/^#\/?/, '').split('?')
-  const modulo = MODULOS.find((m) => m.id === id) ?? MODULOS[0]
+  const modulo = modulos.find((m) => m.id === id) ?? modulos[0]
   const informe = Number.parseInt(new URLSearchParams(consulta).get('informe'), 10)
   return { modulo, informe: informe > 0 ? informe : null }
 }
@@ -87,7 +95,7 @@ function suscribirRuta(avisar) {
   return () => window.removeEventListener('hashchange', avisar)
 }
 
-function Navegacion({ actual }) {
+function Navegacion({ actual, modulos }) {
   const contenedor = useRef(null)
   const [marca, setMarca] = useState(null) // posición de la pastilla del módulo activo: { y, alto }
   const [movil, setMovil] = useState(false) // la primera posición no se anima, solo los cambios
@@ -112,7 +120,7 @@ function Navegacion({ actual }) {
         />
       )}
       <ul className="menu">
-        {MODULOS.map(({ id, nombre, icono }) => (
+        {modulos.map(({ id, nombre, icono }) => (
           <li key={id}>
             <a
               className={`menu__item${id === actual ? ' menu__item--activo' : ''}`}
@@ -146,9 +154,41 @@ function Proximos() {
   )
 }
 
-function App() {
+// Quién está conectado, su rol, y las opciones de su cuenta.
+function Cuenta({ usuario }) {
+  const [cambiandoClave, setCambiandoClave] = useState(false)
+
+  async function salir() {
+    try {
+      await cerrarSesion() // revoca la sesión en el servidor; si falla, igual se sale de este navegador
+    } catch {
+      // sin conexión o sesión ya vencida
+    }
+    cerrarSesionLocal()
+  }
+
+  return (
+    <div className="cuenta">
+      <p className="cuenta__nombre">{usuario.nombre}</p>
+      <p className="cuenta__rol">{usuario.rol}</p>
+      <div className="cuenta__acciones">
+        <button type="button" className="cuenta__boton" onClick={() => setCambiandoClave(true)}>Cambiar clave</button>
+        <button type="button" className="cuenta__boton" onClick={salir}>Cerrar sesión</button>
+      </div>
+      <DialogoClave abierto={cambiandoClave} onCerrar={() => setCambiandoClave(false)} />
+    </div>
+  )
+}
+
+function Aplicacion({ usuario, puede }) {
+  const modulos = MODULOS.filter((m) => puede(m.permiso))
   const hash = useSyncExternalStore(suscribirRuta, rutaActual)
-  const { modulo, informe } = leerRuta(hash)
+  const { modulo, informe } = leerRuta(hash, modulos)
+
+  // Los permisos del rol pueden haber cambiado desde que se inició la sesión: se vuelven a pedir al abrir la página.
+  useEffect(() => {
+    miPerfil().then(actualizarUsuario).catch(() => {})
+  }, [])
   const titulo = useRef(null)
   const rutaAnterior = useRef(hash)
 
@@ -173,10 +213,11 @@ function App() {
           </div>
         </div>
         <nav aria-label="Módulos">
-          <Navegacion actual={modulo.id} />
+          <Navegacion actual={modulo.id} modulos={modulos} />
           <Proximos />
         </nav>
         <EstadoEntorno />
+        <Cuenta usuario={usuario} />
       </aside>
 
       <div className="principal">
@@ -184,12 +225,23 @@ function App() {
           <h1 ref={titulo} tabIndex={-1}>{modulo.titulo}</h1>
         </header>
         <main className="contenido">
+          {!puede('operar') && (
+            <p className="aviso aviso--revisando solo-lectura" role="note">
+              Su rol ({usuario.rol}) es de consulta: puede ver la información, pero las acciones que modifican datos serán rechazadas.
+            </p>
+          )}
           {/* key: cada pantalla (o cambio de filtro en la dirección) parte de cero: filtros, página, diálogos */}
           <modulo.Pantalla key={hash} informe={informe} />
         </main>
       </div>
     </div>
   )
+}
+
+// Sin sesión se muestra el inicio de sesión; con sesión, la aplicación con las opciones del rol.
+function App() {
+  const { usuario, puede } = useSesion()
+  return usuario ? <Aplicacion usuario={usuario} puede={puede} /> : <PantallaLogin />
 }
 
 export default App

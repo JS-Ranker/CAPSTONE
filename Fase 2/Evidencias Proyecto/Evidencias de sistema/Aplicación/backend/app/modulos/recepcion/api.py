@@ -1,11 +1,10 @@
 """Endpoints de recepción (RF01, CU02): carga web de documentos y consulta de los lotes recientes.
 
-Pendiente: la plataforma aún no tiene inicio de sesión (CU01, RF09). Cuando exista, la carga web debe
-exigir el rol Analista o Administrador y registrar en la bitácora al usuario que carga el documento.
+Permisos (RF09): consultar exige "leer"; cargar, revisar canales y administrar remitentes exigen "operar".
 """
 import imaplib
 import json
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from contextlib import AbstractContextManager
 from dataclasses import asdict
 from pathlib import Path
@@ -16,12 +15,13 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Connection, text
 
 from ...config import settings
-from ...db import engine, transaccion
+from ...db import engine, obtener_conexion, transaccion
 from ..etl.carga import ERROR as ETL_ERROR
 from ..etl.carga import PROCESADO as ETL_PROCESADO
 from ..etl.carga import ErrorFormatoCsv, es_csv_tgr, procesar_archivo
 from ..excepciones.servicio import pendientes_por_informe
 from ..extraccion.plantilla import ERROR_EXTRACCION
+from ..seguridad.permisos import exigir
 from .correo import REVISION_CORREO, Buzon, conectar_imap, revisar_buzon
 from .documentos import TIPOS_MIME, VISIBLES_EN_NAVEGADOR, DocumentoOriginal, ruta_segura
 from .pendientes import buscar_pendiente, extraer_pendiente, procesar_pendientes
@@ -36,7 +36,8 @@ from .sftp import REVISION_SFTP, revisar_directorio
 
 ANTIGUEDAD_MINIMA_MANUAL = 10  # segundos: al forzar la lectura SFTP se esperan menos que en la revisión programada
 
-router = APIRouter(prefix="/api/recepcion", tags=["Recepción"])
+OPERAR = Depends(exigir("operar"))
+router = APIRouter(prefix="/api/recepcion", tags=["Recepción"], dependencies=[Depends(exigir("leer"))])
 
 CODIGOS_RECHAZO = {
     MotivoRechazo.TIPO_NO_PERMITIDO: status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
@@ -51,11 +52,6 @@ COLUMNAS_PUBLICAS = (
 
 
 # --- Dependencias (las pruebas las reemplazan para no escribir en la base real) ---
-def obtener_conexion() -> Iterator[Connection]:
-    with engine.connect() as conexion:
-        yield conexion
-
-
 def obtener_almacen() -> Path:
     return settings.almacen_documentos
 
@@ -98,7 +94,7 @@ def obtener_directorio_sftp() -> Path:
 
 
 # --- Endpoints ---
-@router.post("/archivos", status_code=status.HTTP_201_CREATED)
+@router.post("/archivos", status_code=status.HTTP_201_CREATED, dependencies=[OPERAR])
 def cargar_archivo(
     tareas: BackgroundTasks,
     archivo: UploadFile = File(..., description="Excel, CSV, TXT, PDF o imagen JPG/PNG de la TGR"),
@@ -259,7 +255,7 @@ def _respuesta_revision(resumen: ResumenCanal, tareas: BackgroundTasks, procesad
     return resumen_para_bitacora(resumen)
 
 
-@router.post("/revisar/correo")
+@router.post("/revisar/correo", dependencies=[OPERAR])
 def revisar_correo_ahora(
     tareas: BackgroundTasks,
     conexion: Connection = Depends(obtener_conexion),
@@ -282,7 +278,7 @@ def revisar_correo_ahora(
     return _respuesta_revision(resumen, tareas, procesador)
 
 
-@router.post("/revisar/sftp")
+@router.post("/revisar/sftp", dependencies=[OPERAR])
 def revisar_sftp_ahora(
     tareas: BackgroundTasks,
     conexion: Connection = Depends(obtener_conexion),
@@ -309,7 +305,7 @@ def listar_remitentes_autorizados(conexion: Connection = Depends(obtener_conexio
     return [asdict(remitente) for remitente in listar_remitentes(conexion)]
 
 
-@router.post("/remitentes", status_code=status.HTTP_201_CREATED)
+@router.post("/remitentes", status_code=status.HTTP_201_CREATED, dependencies=[OPERAR])
 def agregar_remitente_autorizado(
     datos: NuevoRemitente,
     respuesta: Response,
@@ -325,7 +321,7 @@ def agregar_remitente_autorizado(
     return asdict(remitente)
 
 
-@router.delete("/remitentes/{id_remitente}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/remitentes/{id_remitente}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[OPERAR])
 def quitar_remitente_autorizado(id_remitente: int, conexion: Connection = Depends(obtener_conexion)):
     """Quita (desactiva) un remitente; los correos que envíe desde ahora se ignoran."""
     if not quitar_remitente(conexion, id_remitente):

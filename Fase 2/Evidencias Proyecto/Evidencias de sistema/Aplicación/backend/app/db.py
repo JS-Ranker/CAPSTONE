@@ -37,3 +37,9 @@ def transaccion(conexion: Connection) -> Iterator[Connection]:
     bloque = conexion.begin_nested() if conexion.in_transaction() else conexion.begin()
     with bloque:
         yield conexion
+
+
+def obtener_conexion() -> Iterator[Connection]:
+    """Dependencia de FastAPI: una conexión por solicitud (las pruebas la reemplazan por una transacción que se revierte)."""
+    with engine.connect() as conexion:
+        yield conexion
