@@ -12,6 +12,7 @@ import { PantallaIA } from './componentes/PantallaIA'
 import { PantallaIngesta } from './componentes/PantallaIngesta'
 import { PantallaLogin } from './componentes/PantallaLogin'
 import { PantallaPanel } from './componentes/PantallaPanel'
+import { PantallaReportes } from './componentes/PantallaReportes'
 import { PantallaUsuarios } from './componentes/PantallaUsuarios'
 
 const CHEQUEOS = [
@@ -21,7 +22,6 @@ const CHEQUEOS = [
 
 // Pantallas construidas, con su dirección (#/ingesta, #/casos) y el permiso que exigen (RF09): cada rol ve solo
 // las suyas. El servidor vuelve a exigir el permiso en cada llamada; esto solo evita mostrar lo que daría error.
-// El resto va agrupado bajo "Próximamente".
 const MODULOS = [
   { id: 'ingesta', nombre: 'Ingesta', icono: 'ingesta', titulo: 'Ingesta de documentos TGR', permiso: 'leer', Pantalla: PantallaIngesta },
   { id: 'panel', nombre: 'Dashboard', icono: 'dashboard', titulo: 'Panel de monitoreo', permiso: 'panel', Pantalla: PantallaPanel },
@@ -32,12 +32,11 @@ const MODULOS = [
   },
   { id: 'ia', nombre: 'Análisis IA', icono: 'reportes', titulo: 'Análisis con IA', permiso: 'leer', Pantalla: PantallaIA },
   { id: 'cruce', nombre: 'Cruce Banco', icono: 'servidor', titulo: 'Cruce con Banco Genérico', permiso: 'leer', Pantalla: PantallaCruce },
+  { id: 'reportes', nombre: 'Reportes', icono: 'reportes', titulo: 'Reportes y exportación', permiso: 'descargar', Pantalla: PantallaReportes },
   { id: 'auditoria', nombre: 'Auditoría', icono: 'bitacora', titulo: 'Auditoría', permiso: 'auditar', Pantalla: PantallaAuditoria },
   { id: 'usuarios', nombre: 'Usuarios y roles', icono: 'usuarios', titulo: 'Usuarios y roles', permiso: 'administrar', Pantalla: PantallaUsuarios },
 ]
-const PROXIMOS = [
-  { nombre: 'Reportes', icono: 'bitacora' },
-]
+
 
 async function consultar(url) {
   try {
@@ -136,24 +135,6 @@ function Navegacion({ actual, modulos }) {
   )
 }
 
-// Los módulos aún no construidos no son enlaces: se muestran atenuados para no parecer funcionales.
-function Proximos() {
-  return (
-    <>
-      <p className="menu__grupo">Próximamente</p>
-      <ul className="menu menu--proximos">
-        {PROXIMOS.map(({ nombre, icono }) => (
-          <li key={nombre}>
-            <span className="menu__item menu__item--proximo">
-              <Icono nombre={icono} /> {nombre}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </>
-  )
-}
-
 // Quién está conectado, su rol, y las opciones de su cuenta.
 function Cuenta({ usuario }) {
   const [cambiandoClave, setCambiandoClave] = useState(false)
@@ -214,7 +195,6 @@ function Aplicacion({ usuario, puede }) {
         </div>
         <nav aria-label="Módulos">
           <Navegacion actual={modulo.id} modulos={modulos} />
-          <Proximos />
         </nav>
         <EstadoEntorno />
         <Cuenta usuario={usuario} />

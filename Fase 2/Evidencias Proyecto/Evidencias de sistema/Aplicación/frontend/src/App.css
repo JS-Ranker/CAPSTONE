@@ -842,3 +842,12 @@ html, .tabla-contenedor { scrollbar-color: var(--borde-control) transparent; }
 /* --- Comparación histórica (RF10) --- */
 .cambio { display: block; white-space: nowrap; }
 .cambio + .cambio { margin-top: 2px; }
+
+/* --- Reportes parametrizables, alertas y rango de fechas (CU06, CU09) --- */
+.formulario-reportes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; align-items: end; }
+.formulario-reportes__descripcion { grid-column: span 2; align-self: center; }
+.formulario-reportes__boton { justify-self: start; }
+.alertas { gap: 10px; }
+.alertas__lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.alertas__lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.9rem; }
+.rango-fechas { margin-top: 4px; }

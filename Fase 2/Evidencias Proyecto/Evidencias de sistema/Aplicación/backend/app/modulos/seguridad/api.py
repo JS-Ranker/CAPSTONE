@@ -146,6 +146,7 @@ def restablecer_clave(id_usuario: int, datos: NuevaClave, admin: Usuario = Depen
 def bitacora_de_trazabilidad(
     usuario: str | None = Query(None, max_length=100),
     accion: str | None = Query(None, max_length=100, description="Texto contenido en la acción"),
+    entidad: str | None = Query(None, max_length=100, description="Texto contenido en el detalle (informe, usuario…)"),
     desde: date | None = None,
     hasta: date | None = None,
     limite: int = Query(50, ge=1, le=200),
@@ -155,4 +156,4 @@ def bitacora_de_trazabilidad(
 ):
     """Bitácora de trazabilidad (RF10): quién hizo qué y cuándo, del más reciente al más antiguo."""
     return servicio.listar_bitacora(conexion, usuario, accion, desde.isoformat() if desde else None,
-                                    hasta.isoformat() if hasta else None, limite, desplazamiento)
+                                    hasta.isoformat() if hasta else None, limite, desplazamiento, entidad)

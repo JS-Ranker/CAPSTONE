@@ -257,7 +257,7 @@ def cambiar_clave(conexion: Connection, usuario: Usuario, actual: str, nueva: st
 
 # ------------------------------------------------------------------ auditoría
 def listar_bitacora(conexion: Connection, usuario: str | None, accion: str | None, desde: str | None,
-                    hasta: str | None, limite: int, desplazamiento: int) -> dict:
+                    hasta: str | None, limite: int, desplazamiento: int, entidad: str | None = None) -> dict:
     """Bitácora de trazabilidad (RF10), del más reciente al más antiguo, con filtros opcionales."""
     filtros, parametros = [], {"limite": limite, "desplazamiento": desplazamiento}
     if usuario:
@@ -266,6 +266,9 @@ def listar_bitacora(conexion: Connection, usuario: str | None, accion: str | Non
     if accion:
         filtros.append("b.accion_ejecutada LIKE :accion")
         parametros["accion"] = f"%{accion}%"
+    if entidad:  # la entidad afectada (informe, usuario, insight…) está en el detalle del cambio
+        filtros.append("b.detalle_cambio LIKE :entidad")
+        parametros["entidad"] = "%" + entidad.replace("[", "[[]").replace("%", "[%]").replace("_", "[_]") + "%"
     if desde:
         filtros.append("b.timestamp_accion >= :desde")
         parametros["desde"] = desde

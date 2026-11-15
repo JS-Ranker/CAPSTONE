@@ -94,10 +94,10 @@ export const obtenerUtmOficial = (periodo) => pedir(`/api/cruce/utm/${periodo}/o
 export const cruzarInforme =(idArchivo) => pedir(`/api/cruce/informes/${idArchivo}/cruzar`, { method: 'POST' })
 
 // Reportes del cruce de un informe (RF07, RF11): respuesta a la TGR y avisos a clientes, en Excel, PDF o CSV.
-async function descargarReporte(idArchivo, ruta, nombreBase) {
+async function descargarArchivo(url, nombreFallback) {
   let respuesta
   try {
-    respuesta = await fetch(`/api/reportes/informes/${idArchivo}/${ruta}`, { headers: conSesion() })
+    respuesta = await fetch(url, { headers: conSesion() })
   } catch {
     throw new ErrorApi('No se pudo conectar con la API. ¿Está ejecutándose el backend?', 0)
   }
@@ -109,13 +109,25 @@ async function descargarReporte(idArchivo, ruta, nombreBase) {
   const nombre = /filename\*=UTF-8''([^;]+)/.exec(respuesta.headers.get('content-disposition') ?? '')?.[1]
   const enlace = document.createElement('a')
   enlace.href = URL.createObjectURL(await respuesta.blob())
-  enlace.download = nombre ? decodeURIComponent(nombre) : `${nombreBase}_${idArchivo}.${ruta.split('.').pop()}`
+  enlace.download = nombre ? decodeURIComponent(nombre) : nombreFallback
   enlace.click()
   URL.revokeObjectURL(enlace.href)
 }
 
+const descargarReporte = (idArchivo, ruta, nombreBase) => descargarArchivo(
+  `/api/reportes/informes/${idArchivo}/${ruta}`, `${nombreBase}_${idArchivo}.${ruta.split('.').pop()}`)
+
 export const descargarRespuestaTgr = (idArchivo, formato = 'xlsx') => descargarReporte(idArchivo, `respuesta-tgr.${formato}`, 'respuesta_tgr')
 export const descargarAvisosClientes = (idArchivo, formato = 'xlsx') => descargarReporte(idArchivo, `avisos-clientes.${formato}`, 'avisos_clientes')
+
+// Reportes parametrizables (CU09): los filtros vacíos no se envían.
+export function parametrosDeReporte(filtros) {
+  const parametros = new URLSearchParams()
+  Object.entries(filtros).forEach(([clave, valor]) => { if (String(valor ?? '').trim()) parametros.set(clave, String(valor).trim()) })
+  return parametros.toString()
+}
+export const descargarDataset = (id, formato, filtros) => descargarArchivo(
+  `/api/reportes/datasets/${id}/exportar.${formato}?${parametrosDeReporte(filtros)}`, `${id}.${formato}`)
 
 // Documentos originales (PDF, fotos): el enlace directo no puede llevar la sesión, así que se piden con ella y se
 // abren desde la memoria del navegador. Los que el navegador no muestra (Word, Excel) se descargan.

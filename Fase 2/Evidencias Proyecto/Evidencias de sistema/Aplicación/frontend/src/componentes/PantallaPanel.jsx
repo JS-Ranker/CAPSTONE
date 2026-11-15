@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { descargarAvisosClientes, descargarRespuestaTgr } from '../api'
+import { descargarAvisosClientes, descargarRespuestaTgr, parametrosDeReporte } from '../api'
 import { formatearFecha, formatearMonto, formatearNumero } from '../formato'
 import { usePeticion } from '../usePeticion'
 import { NombreArchivo } from './NombreArchivo'
@@ -244,9 +244,51 @@ function UltimosInformes({ informes }) {
   )
 }
 
+const NIVEL_ALERTA = { alto: 'error', medio: 'advertencia' }
+
+// Lo que hoy necesita atención (CU06 paso 4): cada alerta lleva a la pantalla donde se resuelve.
+function Alertas({ alertas }) {
+  if (alertas.length === 0) return null
+  return (
+    <section className="tarjeta alertas" aria-labelledby="titulo-alertas">
+      <h2 id="titulo-alertas">Requiere atención</h2>
+      <ul className="alertas__lista">
+        {alertas.map((a) => (
+          <li key={a.tipo}>
+            <span className={`etiqueta etiqueta--${NIVEL_ALERTA[a.nivel] ?? 'info'}`}>{a.nivel === 'alto' ? 'Urgente' : 'Pendiente'}</span>
+            <span>{a.mensaje}</span>
+            <a href={a.enlace}>Ir a resolverlo</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+// Rango de fechas de los indicadores (CU06 paso 5). Vacío = todo el historial.
+function RangoDeFechas({ rango, onCambio }) {
+  const hoy = new Date().toLocaleDateString('sv-SE')
+  return (
+    <div className="filtros rango-fechas">
+      <div className="campo">
+        <label htmlFor="panel-desde">Desde</label>
+        <input id="panel-desde" type="date" value={rango.desde} max={rango.hasta || hoy} onChange={(e) => onCambio({ ...rango, desde: e.target.value })} />
+      </div>
+      <div className="campo">
+        <label htmlFor="panel-hasta">Hasta</label>
+        <input id="panel-hasta" type="date" value={rango.hasta} min={rango.desde || undefined} onChange={(e) => onCambio({ ...rango, hasta: e.target.value })} />
+      </div>
+      {(rango.desde || rango.hasta) && (
+        <button type="button" className="boton boton--compacto" onClick={() => onCambio({ desde: '', hasta: '' })}>Ver todo</button>
+      )}
+    </div>
+  )
+}
+
 // Panel de monitoreo (RF06): se actualiza solo cada 30 segundos y con el botón.
 export function PantallaPanel() {
-  const { datos, error, cargando, actualizadoEn, recargar } = usePeticion('/api/reportes/panel')
+  const [rango, setRango] = useState({ desde: '', hasta: '' })
+  const { datos, error, cargando, actualizadoEn, recargar } = usePeticion(`/api/reportes/panel?${parametrosDeReporte(rango)}`)
 
   useEffect(() => {
     const temporizador = setInterval(recargar, REFRESCO_MS)
@@ -255,6 +297,7 @@ export function PantallaPanel() {
 
   return (
     <>
+      {datos && <Alertas alertas={datos.alertas} />}
       {datos && <UltimoInforme informe={datos.ultimos_informes[0]} />}
       {datos && <UltimosInformes informes={datos.ultimos_informes} />}
       <section className="tarjeta" aria-labelledby="titulo-panel">
@@ -270,7 +313,11 @@ export function PantallaPanel() {
             Actualizar
           </button>
         </div>
+        <RangoDeFechas rango={rango} onCambio={setRango} />
         {error && <p className="aviso aviso--error">{error.message}</p>}
+        {datos && datos.informes.total === 0 && (rango.desde || rango.hasta) && (
+          <p className="vacio">No hay información en el rango elegido.</p>
+        )}
         {datos && <Indicadores datos={datos} />}
       </section>
       {datos && (
