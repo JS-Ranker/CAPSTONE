@@ -93,8 +93,8 @@ export const fijarUtm = (periodo, valor) => pedir(`/api/cruce/utm/${periodo}`, {
 export const obtenerUtmOficial = (periodo) => pedir(`/api/cruce/utm/${periodo}/oficial`, { method: 'POST' })
 export const cruzarInforme =(idArchivo) => pedir(`/api/cruce/informes/${idArchivo}/cruzar`, { method: 'POST' })
 
-// Reportes en Excel del cruce de un informe (RF07, RF11): respuesta a la TGR y avisos a clientes.
-async function descargarExcel(idArchivo, ruta, nombreBase) {
+// Reportes del cruce de un informe (RF07, RF11): respuesta a la TGR y avisos a clientes, en Excel, PDF o CSV.
+async function descargarReporte(idArchivo, ruta, nombreBase) {
   let respuesta
   try {
     respuesta = await fetch(`/api/reportes/informes/${idArchivo}/${ruta}`, { headers: conSesion() })
@@ -109,13 +109,13 @@ async function descargarExcel(idArchivo, ruta, nombreBase) {
   const nombre = /filename\*=UTF-8''([^;]+)/.exec(respuesta.headers.get('content-disposition') ?? '')?.[1]
   const enlace = document.createElement('a')
   enlace.href = URL.createObjectURL(await respuesta.blob())
-  enlace.download = nombre ? decodeURIComponent(nombre) : `${nombreBase}_${idArchivo}.xlsx`
+  enlace.download = nombre ? decodeURIComponent(nombre) : `${nombreBase}_${idArchivo}.${ruta.split('.').pop()}`
   enlace.click()
   URL.revokeObjectURL(enlace.href)
 }
 
-export const descargarRespuestaTgr = (idArchivo) => descargarExcel(idArchivo, 'respuesta-tgr.xlsx', 'respuesta_tgr')
-export const descargarAvisosClientes = (idArchivo) => descargarExcel(idArchivo, 'avisos-clientes.xlsx', 'avisos_clientes')
+export const descargarRespuestaTgr = (idArchivo, formato = 'xlsx') => descargarReporte(idArchivo, `respuesta-tgr.${formato}`, 'respuesta_tgr')
+export const descargarAvisosClientes = (idArchivo, formato = 'xlsx') => descargarReporte(idArchivo, `avisos-clientes.${formato}`, 'avisos_clientes')
 
 // Documentos originales (PDF, fotos): el enlace directo no puede llevar la sesión, así que se piden con ella y se
 // abren desde la memoria del navegador. Los que el navegador no muestra (Word, Excel) se descargan.

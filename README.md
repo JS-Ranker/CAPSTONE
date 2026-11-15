@@ -77,9 +77,9 @@ flowchart LR
 | Extracción del informe en Excel, CSV, TXT, Word, PDF, escaneo y foto (RF02, RF12) | ✅ Implementada |
 | ETL con las reglas de validación (RF03), con trazabilidad por deudor | ✅ Implementado |
 | Bandeja de Excepciones para la revisión manual (RF05, CU05) | ✅ Implementada |
-| IA analítica: anomalías por deudor, tendencias de rechazo, resumen del día y validaciones sugeridas (RF08, CU08) | ✅ Implementada (falta la consulta en lenguaje natural) |
+| IA analítica: anomalías por deudor, tendencias de rechazo, resumen del día y validaciones sugeridas (RF08, CU08) | ✅ Implementada. La consulta en lenguaje natural (CU08, flujo 3a) queda fuera del alcance: exigiría un modelo de lenguaje y los datos no deben salir a servicios externos |
 | Cruce con clientes de Banco Genérico y regla de 0,5 UTM (RF04), con core bancario simulado | ✅ Implementado |
-| Informe de respuesta a la TGR (Excel) y avisos a clientes (RF07, RF11) | ✅ Implementado (falta exportar a PDF/CSV) |
+| Informe de respuesta a la TGR y avisos a clientes, en Excel, PDF y CSV (RF07, RF11) | ✅ Implementado |
 | Dashboard de monitoreo (RF06) | ✅ Implementado |
 | Inicio de sesión, usuarios y roles (RF09) y consulta de la bitácora (Auditoría) | ✅ Implementado |
 | Comparación histórica entre informes (RF10): nuevas, que ya no vienen y cambios de resultado o monto | ✅ Implementada (pantalla Cruce Banco) |

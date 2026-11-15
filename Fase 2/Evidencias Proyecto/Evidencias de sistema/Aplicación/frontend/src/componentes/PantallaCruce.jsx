@@ -128,6 +128,7 @@ function Descuentos({ descuentos }) {
 function CruceInforme({ informe, version, onCruzado }) {
   const { datos, error, recargar } = usePeticion(`/api/cruce/informes/${informe}`, version)
   const [filtro, setFiltro] = useState('')
+  const [formato, setFormato] = useState('xlsx')
   const [estado, setEstado] = useState({ tipo: '', mensaje: '', cruzando: false })
 
   async function cruzar() {
@@ -145,7 +146,7 @@ function CruceInforme({ informe, version, onCruzado }) {
   async function descargar(descarga, mensaje) {
     if (estado.cruzando) return
     try {
-      await descarga(informe)
+      await descarga(informe, formato)
       setEstado({ tipo: 'exito', mensaje, cruzando: false })
     } catch (falla) {
       setEstado({ tipo: 'error', mensaje: falla.message, cruzando: false })
@@ -168,7 +169,15 @@ function CruceInforme({ informe, version, onCruzado }) {
         <div className="acciones">
           {datos && (
             <>
-            <button type="button" className="boton boton--primario" onClick={() => descargar(descargarRespuestaTgr, 'Informe a la TGR descargado: hojas Resumen, Detalle y No procesados.')}>
+            <div className="campo campo--en-linea">
+              <label htmlFor="formato-descarga">Formato</label>
+              <select id="formato-descarga" value={formato} onChange={(e) => setFormato(e.target.value)}>
+                <option value="xlsx">Excel</option>
+                <option value="pdf">PDF</option>
+                <option value="csv">CSV</option>
+              </select>
+            </div>
+            <button type="button" className="boton boton--primario" onClick={() => descargar(descargarRespuestaTgr, formato === 'xlsx' ? 'Informe a la TGR descargado: hojas Resumen, Detalle y No procesados.' : formato === 'pdf' ? 'Informe a la TGR descargado en PDF: resumen, detalle y no procesados.' : 'Detalle del informe a la TGR descargado en CSV (el resumen y los no procesados van en el Excel y el PDF).')}>
               Descargar informe a la TGR
             </button>
             <button type="button" className="boton" onClick={() => descargar(descargarAvisosClientes, 'Lista de avisos a clientes descargada. El sistema no envía correos.')}>
