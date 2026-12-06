@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Línea de proceso</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;display:grid;grid-template-columns:232px 1fr;font:14px/1.4 'Atkinson Hyperlegible',sans-serif;color:#0B1F3A;background:#F7F8FA}
+nav{background:#0B1F3A;color:#B8C6E0;padding:22px 14px}
+nav b{display:block;color:#fff;font-size:17px;margin:0 8px 2px}nav small{display:block;margin:0 8px 24px;color:#7F92B6}
+nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:6px;margin-bottom:2px}nav a i{width:10px;height:10px;border-radius:50%;background:#7F92B6}
+nav a.on{background:#16335C;color:#fff;font-weight:700}nav a.on i{background:#fff}
+main{padding:26px 34px}h1{font-size:22px;margin-bottom:16px}
+.linea{background:#0B1F3A;border-radius:10px;padding:26px 28px 22px;color:#fff;margin-bottom:18px}
+.linea h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9DB0D3;margin-bottom:20px}
+.tramo{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.tramo:before{content:"";position:absolute;left:8%;right:8%;top:14px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1E9E5A 0 58%,#D7263D 58% 75%,#1F5FBF 75% 100%)}
+.est{position:relative;text-align:center}.est i{display:block;width:30px;height:30px;margin:0 auto 12px;border-radius:50%;background:#F7F8FA;border:6px solid #1E9E5A}
+.est.al i{border-color:#D7263D}.est.pr i{border-color:#1F5FBF}
+.est strong{display:block;font-size:26px}.est span{color:#B8C6E0;font-size:13px}.est em{display:block;margin-top:6px;font-style:normal;font-size:12px;color:#FFB4BC;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpis div{background:#fff;border:1px solid #DCE1EA;border-radius:8px;padding:12px 14px}.kpis small{color:#53607A;font-size:12px}.kpis strong{display:block;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #DCE1EA;border-radius:8px;overflow:hidden}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#53607A;padding:10px 14px;background:#EDF0F5}
+td{padding:11px 14px;border-top:1px solid #E6E9F0}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pt{display:inline-flex;gap:7px;align-items:center;font-weight:700}.pt:before{content:"";width:10px;height:10px;border-radius:50%;background:#1E9E5A}
+.pt.e:before{background:#D7263D}.pt.p:before{background:#E3A008}
+</style></head><body>
+<nav><b>TTDH Automation</b><small>Banco Genérico</small><a><i></i>Ingesta</a><a class="on"><i></i>Dashboard</a><a><i></i>Casos TGR</a><a><i></i>Excepciones</a><a><i></i>Análisis IA</a><a><i></i>Cruce Banco</a></nav>
+<main>
+<h1>Dashboard</h1>
+<section class="linea"><h2>Línea del proceso · 5 informes</h2>
+<div class="tramo">
+<div class="est"><i></i><strong>5</strong><span>Recepción</span></div>
+<div class="est"><i></i><strong>3</strong><span>Extracción</span></div>
+<div class="est al"><i></i><strong>2</strong><span>ETL</span><em>2 con error · revisar</em></div>
+<div class="est"><i></i><strong>244</strong><span>Casos cargados</span></div>
+<div class="est pr"><i></i><strong>244</strong><span>Cruce con el banco</span></div>
+<div class="est pr"><i></i><strong>3</strong><span>Informe a la TGR</span></div>
+</div></section>
+<div class="kpis"><div><small>Casos por revisar</small><strong>0</strong></div><div><small>Excepciones pendientes</small><strong>2</strong></div><div><small>Monto solicitado</small><strong>$593.687.000</strong></div><div><small>Monto a descontar</small><strong>$131.348.730</strong></div></div>
+<table><thead><tr><th>Informe</th><th>Recibido</th><th>Estación</th><th>Estado</th><th style="text-align:right">Deudores</th><th style="text-align:right">A descontar</th></tr></thead><tbody>
+<tr><td>#1527 · 22_informe_pdf_texto_totales_no_cuadran.pdf</td><td>29-10-2026</td><td>Extracción</td><td><span class="pt e">Error de extracción</span></td><td class="n">25</td><td class="n">—</td></tr>
+<tr><td>#1526 · 23_informe_escaneado.pdf</td><td>29-10-2026</td><td>Informe a la TGR</td><td><span class="pt">Procesado</span></td><td class="n">25</td><td class="n">$23.429.630</td></tr>
+<tr><td>#1525 · 21_informe_pdf_texto.pdf</td><td>29-10-2026</td><td>Cruce con el banco</td><td><span class="pt">Procesado</span></td><td class="n">25</td><td class="n">$31.208.100</td></tr>
+<tr><td>#1524 · 02_informe_valido.csv</td><td>28-10-2026</td><td>Recepción</td><td><span class="pt p">Pendiente de extracción</span></td><td class="n">120</td><td class="n">—</td></tr>
+</tbody></table>
+</main></body></html>

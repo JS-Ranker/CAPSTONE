@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sans\",sans-serif",
+        "createdAt": "2026-11-08T21:18:26.669Z",
+        "reason": "Boceto descartado de la ronda de dirección (.impeccable/mocks/decision): representa una alternativa con otra tipografía; no se entrega. Decidió el asistente con evidencia de que son archivos de decisión, no código de la app."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hyperlegible\",sans-serif",
+        "createdAt": "2026-11-08T21:18:26.934Z",
+        "reason": "Boceto descartado de la ronda de dirección (.impeccable/mocks/decision): representa una alternativa con otra tipografía; no se entrega. Decidió el asistente con evidencia de que son archivos de decisión, no código de la app."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "atkinson hyperlegible",
+        "createdAt": "2026-11-08T21:18:27.250Z",
+        "reason": "Boceto descartado de la ronda de dirección (.impeccable/mocks/decision): representa una alternativa con otra tipografía; no se entrega. Decidió el asistente con evidencia de que son archivos de decisión, no código de la app."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sans 3\",sans-serif",
+        "createdAt": "2026-11-08T21:18:27.582Z",
+        "reason": "Boceto descartado de la ronda de dirección (.impeccable/mocks/decision): representa una alternativa con otra tipografía; no se entrega. Decidió el asistente con evidencia de que son archivos de decisión, no código de la app."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "source sans 3",
+        "createdAt": "2026-11-08T21:18:27.899Z",
+        "reason": "Boceto descartado de la ronda de dirección (.impeccable/mocks/decision): representa una alternativa con otra tipografía; no se entrega. Decidió el asistente con evidencia de que son archivos de decisión, no código de la app."
+      }
+    ]
+  }
+}

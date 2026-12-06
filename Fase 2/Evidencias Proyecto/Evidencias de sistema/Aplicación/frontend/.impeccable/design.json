@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T00:00:00.000Z",
+  "title": "Design System: TTDH Automation",
+  "extensions": {
+    "colorMeta": {
+      "riel-azul-noche": { "role": "primary", "displayName": "Azul Noche de Riel", "canonical": "#16233f", "tonalRamp": ["#0b1220", "#16233f", "#2a3a5e", "#41527a", "#5f709a", "#8795b6", "#b5bfd5", "#e3e7f0"] },
+      "tinta-de-timbre": { "role": "primary", "displayName": "Tinta de Timbre", "canonical": "#3d3a9e", "tonalRamp": ["#1f1d57", "#2d2b7a", "#3d3a9e", "#5a57b8", "#7977cc", "#9f9de0", "#c9c8f7", "#eeeef8"] },
+      "verde-procesado": { "role": "secondary", "displayName": "Verde Procesado", "canonical": "#1f7a46", "tonalRamp": ["#0d3a20", "#145a32", "#1f7a46", "#3a9462", "#5fae82", "#8fc9a8", "#c3e3d0", "#edf6f0"] },
+      "rojo-revision": { "role": "secondary", "displayName": "Rojo de Revisión", "canonical": "#b3261e", "tonalRamp": ["#5c120e", "#851c16", "#b3261e", "#cb4a42", "#dc7770", "#e9a29d", "#f4cdca", "#fcf0ee"] },
+      "ambar-pendiente": { "role": "secondary", "displayName": "Ámbar Pendiente", "canonical": "#a35f00", "tonalRamp": ["#3d2400", "#7a4800", "#a35f00", "#c47d1a", "#d89d4f", "#e8bf88", "#f3dcba", "#fdf5e7"] },
+      "gris-frio-fondo": { "role": "neutral", "displayName": "Gris Frío de Trabajo", "canonical": "#f5f6f8", "tonalRamp": ["#3b4252", "#55617a", "#7c8798", "#a4adbc", "#bfc6d4", "#dde1ea", "#eef0f5", "#f5f6f8"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Título de pantalla", "purpose": "Un h1 por pantalla, en el encabezado blanco." },
+      "title": { "displayName": "Título de tarjeta", "purpose": "h2 de cada tarjeta." },
+      "body": { "displayName": "Cuerpo", "purpose": "Texto de tarjetas, filas y campos." },
+      "note": { "displayName": "Nota", "purpose": "Ayudas, pies y marcas de actualización en texto suave." },
+      "table-head": { "displayName": "Cabecera de tabla", "purpose": "Cabeceras de columna en mayúsculas." },
+      "stamp": { "displayName": "Sello", "purpose": "Texto de sellos de estado en JetBrains Mono." },
+      "figure": { "displayName": "Cifra", "purpose": "Montos, ids, fechas y totales en JetBrains Mono con cifras tabulares." }
+    },
+    "shadows": [
+      { "name": "dialogo", "value": "0 24px 48px rgb(16 27 44 / 0.16)", "purpose": "Única sombra: el diálogo modal." }
+    ],
+    "motion": [
+      { "name": "salida", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Desaceleración exponencial para toda entrada y movimiento." },
+      { "name": "rapido", "value": "140ms", "purpose": "Cambios de color y fondo de botones, ítems y filas." },
+      { "name": "normal", "value": "200ms", "purpose": "Indicador de entorno, zona de carga, apertura de diálogo." },
+      { "name": "pastilla-menu", "value": "220ms", "purpose": "La pastilla del menú se desliza hasta el módulo activo." },
+      { "name": "sello-estampado", "value": "180ms", "purpose": "El sello del último informe pasa de escala 1.08 a 1 al aparecer." },
+      { "name": "pulsar", "value": "100ms", "purpose": "Botón escala 0.97 al pulsar." }
+    ],
+    "breakpoints": [
+      { "name": "panel-una-columna", "value": "1100px" },
+      { "name": "movil", "value": "760px" },
+      { "name": "tabla-a-lista", "value": "700px (container query de la tarjeta)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Una acción principal por pantalla, azul noche.",
+      "html": "<button class=\"ds-btn ds-btn-primary\" type=\"button\">Descargar informe a la TGR</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 14px; border: 1px solid #bfc6d4; border-radius: 4px; background: #fff; color: #16233f; font: 500 0.875rem 'Public Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 140ms, border-color 140ms, transform 100ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-primary { background: #16233f; border-color: #16233f; color: #fff; } .ds-btn:focus-visible { outline: 2px solid #3d3a9e; outline-offset: 2px; } .ds-btn:active { transform: scale(0.97); } @media (hover: hover) and (pointer: fine) { .ds-btn-primary:hover { background: #0f1a31; border-color: #0f1a31; } }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Acción secundaria: blanco con borde de control.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Actualizar</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 14px; border: 1px solid #bfc6d4; border-radius: 4px; background: #fff; color: #16233f; font: 500 0.875rem 'Public Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 140ms, border-color 140ms; } .ds-btn:focus-visible { outline: 2px solid #3d3a9e; outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-btn:hover { background: #f8f9fb; border-color: #7c8798; } }"
+    },
+    {
+      "name": "Botón de peligro",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Acción irreversible: contorno rojo, sin relleno, aislada a la derecha.",
+      "html": "<div class=\"ds-acciones\"><button class=\"ds-btn-danger\" type=\"button\">Descartar</button></div>",
+      "css": ".ds-acciones { display: flex; width: 320px; } .ds-btn-danger { margin-left: auto; min-height: 36px; padding: 6px 14px; border: 1px solid #b3261e; border-radius: 4px; background: transparent; color: #b3261e; font: 500 0.875rem 'Public Sans', system-ui, sans-serif; cursor: pointer; } .ds-btn-danger:focus-visible { outline: 2px solid #3d3a9e; outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-btn-danger:hover { background: #fcf0ee; } }"
+    },
+    {
+      "name": "Sellos de estado",
+      "kind": "chip",
+      "refersTo": "stamp-neutral",
+      "description": "Estado del documento como timbre: borde de 2px, mayúsculas, monoespaciada, con la palabra completa.",
+      "html": "<span class=\"ds-sello\">Recibido</span> <span class=\"ds-sello ds-sello-exito\">Procesado <span class=\"ds-sello-fecha\">· 08-11-26</span></span> <span class=\"ds-sello ds-sello-pend\">Pendiente de Extracción</span> <span class=\"ds-sello ds-sello-error\">Error de Extracción</span>",
+      "css": ".ds-sello { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 2px solid #3d3a9e; border-radius: 3px; color: #3d3a9e; font: 700 0.7rem/1.5 'JetBrains Mono', ui-monospace, Consolas, monospace; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; } .ds-sello-exito { border-color: #1f7a46; color: #1f7a46; } .ds-sello-pend { border-color: #a35f00; color: #7a4800; } .ds-sello-error { border-color: #b3261e; color: #b3261e; } .ds-sello-fecha { font-weight: 500; opacity: 0.85; }"
+    },
+    {
+      "name": "Tarjeta",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Contenedor plano de borde fino, sin sombra.",
+      "html": "<section class=\"ds-tarjeta\"><h2>Informes por estado</h2><p class=\"ds-nota\">Actualizado a las 10:30 · se actualiza cada 30 segundos</p></section>",
+      "css": ".ds-tarjeta { display: grid; gap: 16px; width: 360px; padding: 20px 24px; background: #fff; border: 1px solid #dde1ea; border-radius: 6px; color: #16233f; font-family: 'Public Sans', system-ui, sans-serif; } .ds-tarjeta h2 { margin: 0; font-size: 1rem; font-weight: 600; } .ds-nota { margin: 0; font-size: 0.8rem; color: #55617a; }"
+    },
+    {
+      "name": "Campo de formulario",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Etiqueta encima, borde de 3:1 y foco en tinta de timbre.",
+      "html": "<div class=\"ds-campo\"><label for=\"ds-rut\">RUT</label><input id=\"ds-rut\" type=\"text\" placeholder=\"12.345.678-9\"></div>",
+      "css": ".ds-campo { display: grid; gap: 4px; width: 240px; font-family: 'Public Sans', system-ui, sans-serif; } .ds-campo label { font-size: 0.85rem; font-weight: 600; color: #16233f; } .ds-campo input { width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid #7c8798; border-radius: 4px; color: #16233f; font: 0.9rem 'Public Sans', system-ui, sans-serif; box-sizing: border-box; } .ds-campo input::placeholder { color: #667189; } .ds-campo input:focus-visible { outline: 2px solid #3d3a9e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Menú del riel",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "Riel azul noche con ítem activo en blanco sobre pastilla translúcida.",
+      "html": "<nav class=\"ds-riel\"><a class=\"ds-item ds-item-activo\" href=\"#\">Dashboard</a><a class=\"ds-item\" href=\"#\">Casos TGR</a><a class=\"ds-item\" href=\"#\">Excepciones</a></nav>",
+      "css": ".ds-riel { display: grid; gap: 2px; width: 248px; padding: 20px 12px; background: #16233f; font-family: 'Public Sans', system-ui, sans-serif; } .ds-item { display: flex; align-items: center; padding: 8px 10px; border-radius: 4px; color: #c9d1e4; font-size: 0.9rem; text-decoration: none; transition: background-color 140ms, color 140ms; } .ds-item-activo { background: rgb(255 255 255 / 0.1); color: #fff; font-weight: 600; } .ds-item:focus-visible { outline: 2px solid #c9c8f7; outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-item:not(.ds-item-activo):hover { background: rgb(255 255 255 / 0.05); color: #fff; } }"
+    },
+    {
+      "name": "Tabla con barra de monto",
+      "kind": "custom",
+      "refersTo": "table-header",
+      "description": "Cabecera en mayúsculas, cifras a la derecha en monoespaciada y barra de largo exacto (solicitado en gris, descontado en verde).",
+      "html": "<table class=\"ds-tabla\"><thead><tr><th>Mes</th><th class=\"ds-num\">Solicitado</th><th>Descontado sobre lo solicitado</th></tr></thead><tbody><tr><td>2026-10</td><td class=\"ds-num\">$1.250.000</td><td><div class=\"ds-barra\"><span class=\"ds-solicitado\" style=\"width:100%\"><span class=\"ds-descontado\" style=\"width:62%\"></span></span></div><span class=\"ds-nota\">62 %</span></td></tr></tbody></table>",
+      "css": ".ds-tabla { width: 460px; border-collapse: collapse; font: 0.875rem 'Public Sans', system-ui, sans-serif; color: #16233f; } .ds-tabla th { padding: 9px 14px; border-top: 1px solid #dde1ea; border-bottom: 1px solid #dde1ea; background: #eef0f5; color: #55617a; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-align: left; text-transform: uppercase; white-space: nowrap; } .ds-tabla td { padding: 10px 14px; border-bottom: 1px solid #dde1ea; } .ds-tabla .ds-num { text-align: right; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 0.82rem; font-variant-numeric: tabular-nums; } .ds-barra { height: 8px; min-width: 120px; border-radius: 2px; background: #dde1ea; overflow: hidden; } .ds-solicitado { display: block; height: 100%; background: #aeb6c7; } .ds-descontado { display: block; height: 100%; background: #1f7a46; } .ds-nota { font-size: 0.8rem; color: #55617a; } @media (hover: hover) and (pointer: fine) { .ds-tabla tbody tr:hover { background: #f8f9fb; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Oficina de Partes",
+    "overview": "El sistema es una oficina de partes digital: un riel azul noche a la izquierda, el trabajo sobre un gris frío, y cada estado de un documento estampado como el timbre fechador de recepción. Es una herramienta para un analista de operaciones que recorre tablas de volumen todo el día y no puede equivocarse en un RUT ni en un monto; la calma y la consistencia pesan más que el efecto.\n\nLa superficie es plana y de borde fino. La identidad vive en tres cosas: el riel, el sello de estado (borde de 2px, mayúsculas, monoespaciada) y las cifras en monoespaciada. El color acompaña, no informa solo: cada estado lleva su palabra escrita y su borde.",
+    "keyCharacteristics": [
+      "Riel lateral azul noche fijo de 248px; el trabajo ocurre sobre gris frío con tarjetas blancas de borde fino.",
+      "Sellos de estado como único vocabulario de estado: texto, borde y color juntos.",
+      "Fechas, RUT, ids y montos en monoespaciada con cifras tabulares.",
+      "Superficie plana: sin sombras salvo en el diálogo modal.",
+      "Movimiento sobrio, de 100 a 280 ms, solo para acompañar un cambio de estado."
+    ],
+    "rules": [
+      { "name": "The Una Tinta Rule", "body": "La tinta de timbre es el único acento; no se introduce un segundo color de marca. Su rareza es lo que hace que el sello se lea como sello.", "section": "colors" },
+      { "name": "The Palabra Primero Rule", "body": "El color nunca lleva un estado solo: siempre va con la palabra escrita y el borde. Verde procesado o descontado, ámbar pendiente o no descontado, rojo error o revisión, violeta neutro o recibido.", "section": "colors" },
+      { "name": "The Tinta de Máquina Rule", "body": "Todo dato que el analista compara o copia (monto, id, fecha, total) va en monoespaciada con cifras tabulares y alineado a la derecha en tablas.", "section": "typography" },
+      { "name": "The Plano Salvo Diálogo Rule", "body": "Las superficies son planas; solo lo que flota sobre la pantalla (el diálogo) lleva sombra.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do dar a cada estado su sello: borde de 2px, mayúsculas, JetBrains Mono, con la palabra completa del estado.",
+      "Do poner montos, ids, fechas y totales en JetBrains Mono con `tabular-nums`, alineados a la derecha en tablas.",
+      "Do aislar la acción irreversible a la derecha de la fila, con contorno rojo y sin relleno, lejos de la acción principal.",
+      "Do limitar el hover a `(hover: hover) and (pointer: fine)`.",
+      "Do mantener el movimiento entre 100 y 280 ms con `cubic-bezier(0.23, 1, 0.32, 1)`, y con `prefers-reduced-motion` reducirlo a fundidos.",
+      "Do usar la tinta de timbre (#3d3a9e) como único acento, y las variables de color en lugar de valores sueltos."
+    ],
+    "donts": [
+      "Don't comunicar un estado solo con color: va con la palabra y el borde.",
+      "Don't añadir sombras a tarjetas, botones o sellos; solo el diálogo flota.",
+      "Don't rotar ni texturizar los sellos: se leen como etiqueta.",
+      "Don't usar la tinta de timbre para decorar; no es color de marca de relleno.",
+      "Don't poner animaciones largas o de entrada llamativa sobre filas de tabla: se miran decenas de veces al día."
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Estándar de la categoría</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;display:grid;grid-template-columns:232px 1fr;font:14px/1.4 system-ui,sans-serif;color:#111827;background:#F3F4F6}
+nav{background:#fff;border-right:1px solid #E5E7EB;padding:22px 14px}
+nav b{display:block;font-size:17px;margin:0 8px 24px}nav a{display:block;padding:9px 10px;border-radius:6px;margin-bottom:2px;color:#4B5563}nav a.on{background:#EFF6FF;color:#2563EB;font-weight:600}
+main{padding:26px 34px}h1{font-size:22px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpis div{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:16px}.kpis small{color:#6B7280}.kpis strong{display:block;font-size:26px;margin-top:6px}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden}
+.card h2{font-size:15px;padding:16px;border-bottom:1px solid #E5E7EB}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;color:#6B7280;padding:10px 16px;background:#F9FAFB}td{padding:12px 16px;border-top:1px solid #F3F4F6}td.n{text-align:right}
+.b{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#DCFCE7;color:#166534}.b.e{background:#FEE2E2;color:#991B1B}.b.p{background:#FEF3C7;color:#92400E}
+</style></head><body>
+<nav><b>TTDH Automation</b><a>Ingesta</a><a class="on">Dashboard</a><a>Casos TGR</a><a>Excepciones</a><a>Análisis IA</a><a>Cruce Banco</a></nav>
+<main><h1>Dashboard</h1>
+<div class="kpis"><div><small>Informes recibidos</small><strong>5</strong></div><div><small>Casos cargados</small><strong>244</strong></div><div><small>Excepciones pendientes</small><strong>2</strong></div><div><small>Monto a descontar</small><strong>$131.348.730</strong></div></div>
+<section class="card"><h2>Últimos informes recibidos</h2>
+<table><thead><tr><th>Informe</th><th>Recibido</th><th>Estado</th><th style="text-align:right">Deudores</th><th style="text-align:right">A descontar</th></tr></thead><tbody>
+<tr><td>#1527 · 22_informe_pdf_texto_totales_no_cuadran.pdf</td><td>29-10-2026</td><td><span class="b e">Error de extracción</span></td><td class="n">25</td><td class="n">—</td></tr>
+<tr><td>#1526 · 23_informe_escaneado.pdf</td><td>29-10-2026</td><td><span class="b">Procesado</span></td><td class="n">25</td><td class="n">$23.429.630</td></tr>
+<tr><td>#1525 · 21_informe_pdf_texto.pdf</td><td>29-10-2026</td><td><span class="b">Procesado</span></td><td class="n">25</td><td class="n">$31.208.100</td></tr>
+<tr><td>#1524 · 02_informe_valido.csv</td><td>28-10-2026</td><td><span class="b p">Pendiente</span></td><td class="n">120</td><td class="n">—</td></tr>
+</tbody></table></section></main></body></html>

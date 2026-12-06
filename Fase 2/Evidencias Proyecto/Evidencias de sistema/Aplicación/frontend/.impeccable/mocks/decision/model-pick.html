@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Cuadratura de cierre</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;display:grid;grid-template-columns:232px 1fr;font:14px/1.4 'Source Sans 3',sans-serif;color:#14284B;background:#fff;font-variant-numeric:tabular-nums}
+nav{background:#F1F4F9;border-right:1px solid #D5DCE8;padding:22px 14px}
+nav b{display:block;font-size:17px;margin:0 8px 2px}nav small{display:block;margin:0 8px 24px;color:#51607D}
+nav a{display:block;padding:9px 10px;border-radius:4px;margin-bottom:2px;color:#33466B}nav a.on{background:#14284B;color:#fff;font-weight:600}
+main{padding:26px 34px}h1{font-size:22px;margin-bottom:4px}.sub{color:#51607D;margin-bottom:16px}
+.cuad{border:1px solid #14284B;margin-bottom:18px}
+.cuad h2{background:#14284B;color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;display:flex;justify-content:space-between}
+.cuad h2 span{color:#9BE3B5}
+.fila{display:grid;grid-template-columns:1fr 150px;padding:7px 14px;border-bottom:1px solid #E2E7F0}.fila b{text-align:right;font-weight:600}
+.fila.tot{border-top:2px solid #14284B;border-bottom:3px double #14284B;font-weight:700;background:#F7F9FC}
+.dos{display:grid;grid-template-columns:1fr 1fr}.dos>div+div{border-left:1px solid #14284B}
+.ok{color:#1E7A46;font-weight:700}.no{color:#B3261E;font-weight:700}
+table{width:100%;border-collapse:collapse;border:1px solid #D5DCE8}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#51607D;padding:9px 14px;background:#F1F4F9;border-bottom:1px solid #14284B}
+td{padding:10px 14px;border-top:1px solid #E2E7F0}td.n{text-align:right}
+</style></head><body>
+<nav><b>TTDH Automation</b><small>Banco Genérico</small><a>Ingesta</a><a class="on">Dashboard</a><a>Casos TGR</a><a>Excepciones</a><a>Análisis IA</a><a>Cruce Banco</a></nav>
+<main>
+<h1>Dashboard</h1><p class="sub">Cuadratura del mes · octubre 2026</p>
+<section class="cuad"><h2>Cuadratura de deudores <span>✓ CUADRA</span></h2>
+<div class="dos"><div>
+<div class="fila"><span>Recibidos</span><b>25</b></div>
+<div class="fila"><span>Válidos (cargados)</span><b>23</b></div>
+<div class="fila"><span>Rechazados al cargar</span><b>2</b></div>
+<div class="fila tot"><span>Válidos + rechazados</span><b>25</b></div></div>
+<div>
+<div class="fila"><span>Monto solicitado por la TGR</span><b>$593.687.000</b></div>
+<div class="fila"><span>Monto a descontar</span><b>$131.348.730</b></div>
+<div class="fila"><span>Pendiente de la deuda</span><b>$462.338.270</b></div>
+<div class="fila tot"><span>Descontar + pendiente</span><b>$593.687.000</b></div></div></div></section>
+<table><thead><tr><th>Informe</th><th>Recibido</th><th>Deudores</th><th>Cuadratura</th><th style="text-align:right">A descontar</th></tr></thead><tbody>
+<tr><td>#1527 · 22_informe_pdf_texto_totales_no_cuadran.pdf</td><td>29-10-2026</td><td class="n">25</td><td class="no">✕ No cuadra: declara 25, suma distinta</td><td class="n">—</td></tr>
+<tr><td>#1526 · 23_informe_escaneado.pdf</td><td>29-10-2026</td><td class="n">25</td><td class="ok">✓ Cuadra</td><td class="n">$23.429.630</td></tr>
+<tr><td>#1525 · 21_informe_pdf_texto.pdf</td><td>29-10-2026</td><td class="n">25</td><td class="ok">✓ Cuadra</td><td class="n">$31.208.100</td></tr>
+<tr><td>#1524 · 02_informe_valido.csv</td><td>28-10-2026</td><td class="n">120</td><td>Pendiente de extracción</td><td class="n">—</td></tr>
+</tbody></table></main></body></html>

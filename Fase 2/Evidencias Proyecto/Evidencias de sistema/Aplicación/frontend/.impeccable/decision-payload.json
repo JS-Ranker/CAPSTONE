@@ -1,0 +1,221 @@
+{
+  "title": "Elige la dirección visual de TTDH Automation",
+  "question": "La ronda asignó «Oficina de partes». Puedes quedarte con ella, tomar una alternativa o pedir otra mano. La app es una herramienta de trabajo diario: el mundo solo aporta tipografía, paleta, densidad y un gesto propio; el menú, las tablas y los controles siguen siendo los estándar.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Oficina de partes",
+      "kicker": "LA TIRADA",
+      "lineage": "El timbre fechador de la oficina de partes: «RECIBIDO», fecha y hora sobre cada documento que entra",
+      "thesis": "Cada informe llega sellado y su estado se estampa sobre él: nada desaparece, todo queda con fecha y motivo.",
+      "palette": [
+        "#F5F6F8",
+        "#16233F",
+        "#3D3A9E",
+        "#B3261E",
+        "#1F7A46"
+      ],
+      "materials": [
+        "tinta de timbre violeta",
+        "papel gris frío",
+        "caja de fecha en monoespaciada"
+      ],
+      "viewport": "Riel azul noche a la izquierda; arriba, el último informe con su sello «PROCESADO · 29-10-26»; debajo, cola de trabajo en tabla densa con el estado de cada fila como sello.",
+      "risk": "Si el sello se vuelve decorativo (torcido, con textura) estorba la lectura: debe ser una etiqueta sobria con fecha, no una imitación de goma.",
+      "raised": [
+        {
+          "from": "digital-design-canon-dark-first-developer-console",
+          "raise": "Las acciones irreversibles (descartar un caso, volver a cruzar) quedan aisladas con espacio vacío y contorno hasta recibir el foco."
+        },
+        {
+          "from": "notation-diagram-systems-labanotation",
+          "raise": "El largo de una barra es el monto exacto: descontado sobre solicitado se lee por longitud, no por número."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Cuadratura de cierre",
+      "kicker": "LA ELECCIÓN DE IMPECCABLE",
+      "lineage": "La planilla de cuadratura con que un banco cierra el día: si los totales no cuadran, no se cierra",
+      "thesis": "Cada informe termina en una franja «cuadra / no cuadra»: recibidos = válidos + rechazados, solicitado = descontado + pendiente.",
+      "palette": [
+        "#FFFFFF",
+        "#14284B",
+        "#1D4ED8",
+        "#B3261E",
+        "#1E7A46"
+      ],
+      "materials": [
+        "papel blanco",
+        "reglas azul marino",
+        "doble subrayado en totales",
+        "cifras tabulares"
+      ],
+      "viewport": "Menú lateral claro; el Dashboard abre con la cuadratura del mes como planilla y, debajo, los informes con su marca de cuadre.",
+      "risk": "Es la dirección más probable en este rubro: seria y correcta, pero poco memorable si la franja de cuadratura no es el centro de cada pantalla.",
+      "html": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {
+      "id": "challenger-transit",
+      "kind": "challenger",
+      "catalogId": "wayfinding-cartography-signage-midnight-transit-diagram",
+      "label": "Línea de proceso (diagrama de Metro)",
+      "verdict": "competitive",
+      "lineage": "Diagrama de red de metro sobre esmalte azul noche, con líneas de color y círculos de combinación",
+      "thesis": "La cadena Recepción → Extracción → ETL → IA → Cruce → Informe dibujada como una línea con estaciones y cuántos informes hay en cada una.",
+      "palette": [
+        "#0B1F3A",
+        "#F7F8FA",
+        "#D7263D",
+        "#1F5FBF",
+        "#E3A008",
+        "#1E9E5A"
+      ],
+      "materials": [
+        "esmalte azul noche",
+        "estaciones porcelana",
+        "tinta de línea"
+      ],
+      "viewport": "Riel azul noche; el Dashboard abre con la línea del proceso, cada estación con su conteo y la estación Extracción en alerta (2 con error); debajo, la tabla de informes.",
+      "case": "Gana en claridad de producto (el pipeline es el producto); pierde en reconocimiento si el diagrama ocupa el lugar de la tabla de trabajo.",
+      "risk": "Puede quedar como adorno si las estaciones no llevan datos reales ni enlazan a la pantalla correspondiente.",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram-hero.webp",
+      "html": ".impeccable/mocks/decision/challenger-transit.html"
+    },
+    {
+      "id": "challenger-ticket",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-jet-age-ticket-wallet",
+      "label": "Cartera de pasajes",
+      "verdict": "declined",
+      "lineage": "Cupones con copia carbón, mapa de ruta y sello VOID de aerolínea",
+      "case": "Pierde en ambos ejes: los cupones apartan al analista de una tabla escaneable.",
+      "kept": "Cifras en campos fijos (montos en casillas de ancho constante); ya lo recoge la dirección asignada.",
+      "palette": [
+        "#13294B",
+        "#C8102E",
+        "#FFFFFF",
+        "#5B3F8C"
+      ],
+      "materials": [
+        "cupón",
+        "carbón"
+      ],
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp"
+    },
+    {
+      "id": "challenger-console",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-dark-first-developer-console",
+      "label": "Consola oscura de desarrollador",
+      "verdict": "declined",
+      "lineage": "Superficie de trabajo grafito con paneles separados por líneas finas",
+      "case": "Pierde en reconocimiento: el analista de un banco no se identifica con una consola.",
+      "kept": "El aislamiento de las acciones destructivas; subió a la dirección asignada.",
+      "palette": [
+        "#16181D",
+        "#262A33",
+        "#7DD3FC",
+        "#F87171"
+      ],
+      "materials": [
+        "grafito",
+        "líneas finas"
+      ],
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-dark-first-developer-console-hero.webp"
+    },
+    {
+      "id": "challenger-labanotation",
+      "kind": "challenger",
+      "catalogId": "notation-diagram-systems-labanotation",
+      "label": "Partitura de danza (Labanotación)",
+      "verdict": "declined",
+      "lineage": "Pentagrama vertical donde el largo del símbolo es la duración exacta",
+      "case": "Pierde en ambos ejes: su simetría no ayuda a revisar informes.",
+      "kept": "El largo como medida exacta (barras de monto); subió a la dirección asignada.",
+      "palette": [
+        "#FFFFFF",
+        "#111111",
+        "#B8B8B8"
+      ],
+      "materials": [
+        "papel de partitura",
+        "bloques negros"
+      ],
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-labanotation-hero.webp"
+    },
+    {
+      "id": "challenger-saville",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-saville-catalog-sleeve",
+      "label": "Funda de catálogo Factory",
+      "verdict": "declined",
+      "lineage": "Identidad de catálogo en negro mate con una gráfica de pulsar y códigos de color",
+      "case": "Pierde en claridad: los nombres reemplazados por códigos esconden lo que el analista necesita leer.",
+      "kept": "Nada se rotula dos veces: cada dato aparece una sola vez en su sitio.",
+      "palette": [
+        "#0A0A0A",
+        "#FFFFFF",
+        "#E2231A"
+      ],
+      "materials": [
+        "negro mate",
+        "línea blanca"
+      ],
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve-hero.webp"
+    },
+    {
+      "id": "challenger-specimen",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Espécimen de fuente variable",
+      "verdict": "declined",
+      "lineage": "Muestrario tipográfico interactivo con ejes que deforman toda la grilla",
+      "case": "Pierde en ambos ejes: la tipografía no es la tarea del analista.",
+      "kept": "Una escala tipográfica estricta con contraste de tamaño como única jerarquía.",
+      "palette": [
+        "#FAFAFA",
+        "#111111",
+        "#FF4B1F"
+      ],
+      "materials": [
+        "papel blanco",
+        "tinta negra"
+      ],
+      "hero": "https://impeccable.style/worlds/cards/variable-font-specimen-hero.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code"
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "El estándar de la categoría",
+    "thesis": "Panel administrativo claro de SaaS, ejecutado con oficio: menú lateral, tarjetas de KPI y tablas limpias.",
+    "palette": [
+      "#FFFFFF",
+      "#111827",
+      "#2563EB",
+      "#F3F4F6"
+    ],
+    "materials": [
+      "grilla limpia",
+      "tarjetas blancas"
+    ],
+    "viewport": "Menú lateral gris claro, fila de KPI y tabla de informes con filtros arriba.",
+    "risk": "Indistinguible de cualquier panel de la categoría, por diseño.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  },
+  "steer": true
+}
